@@ -1,0 +1,480 @@
+{
+	"source": "Timeline themes - 2 November 2026.xlsx",
+	"themes": [
+		{
+			"name": "AI strategy and rules",
+			"description": "The policy line, from the European Council conclusions of 2017 through the strategies, the White Paper and the AI Act to the action plans, the competitiveness reports and the industrial-policy laws of 2026."
+		},
+		{
+			"name": "EU investment",
+			"description": "The EU money side of industrial policy: the European Investment Bank and Fund, EU investment instruments and funds, and the companies they back."
+		},
+		{
+			"name": "Chips",
+			"description": "The EU Chips Act, the Chips Joint Undertaking and Chips Act 2.0."
+		},
+		{
+			"name": "EuroHPC and computing",
+			"description": "From the EuroHPC Declaration and regulations to the AI Factories, the AI Gigafactories and their hardware suppliers."
+		},
+		{
+			"name": "Data",
+			"description": "The data strategy, the data laws, the data spaces and the language data consortium."
+		},
+		{
+			"name": "Models",
+			"description": "The EU backing specific AI models: GenAI4EU, OpenEuroLLM, the EU Frontier AI Initiative, the Frontier AI Grand Challenge and the companies building models."
+		},
+		{
+			"name": "AI adoption",
+			"description": "Bringing AI into use: the innovation hubs, the testing facilities and the Apply AI Strategy."
+		}
+	],
+	"entities": {
+		"L000": {
+			"main": "AI strategy and rules",
+			"other": []
+		},
+		"L001": {
+			"main": "EuroHPC and computing",
+			"other": []
+		},
+		"L002": {
+			"main": "AI strategy and rules",
+			"other": [
+				"EU investment"
+			]
+		},
+		"L003": {
+			"main": "AI strategy and rules",
+			"other": [
+				"EU investment"
+			]
+		},
+		"L004": {
+			"main": "EuroHPC and computing",
+			"other": []
+		},
+		"L005": {
+			"main": "AI strategy and rules",
+			"other": [
+				"AI adoption"
+			]
+		},
+		"L006": {
+			"main": "Data",
+			"other": []
+		},
+		"L007": {
+			"main": "EuroHPC and computing",
+			"other": []
+		},
+		"L009": {
+			"main": "AI strategy and rules",
+			"other": [
+				"AI adoption"
+			]
+		},
+		"L014": {
+			"main": "Chips",
+			"other": []
+		},
+		"L013": {
+			"main": "Data",
+			"other": []
+		},
+		"L015": {
+			"main": "Data",
+			"other": []
+		},
+		"L016": {
+			"main": "Chips",
+			"other": []
+		},
+		"L019": {
+			"main": "AI strategy and rules",
+			"other": [
+				"EuroHPC and computing",
+				"Models"
+			]
+		},
+		"L021": {
+			"main": "Data",
+			"other": [
+				"Models"
+			]
+		},
+		"L022": {
+			"main": "EU investment",
+			"other": []
+		},
+		"L024": {
+			"main": "AI strategy and rules",
+			"other": []
+		},
+		"L025": {
+			"main": "EuroHPC and computing",
+			"other": []
+		},
+		"L051": {
+			"main": "AI strategy and rules",
+			"other": []
+		},
+		"L026": {
+			"main": "AI strategy and rules",
+			"other": []
+		},
+		"L027": {
+			"main": "AI strategy and rules",
+			"other": [
+				"EuroHPC and computing"
+			]
+		},
+		"L028": {
+			"main": "AI strategy and rules",
+			"other": [
+				"EU investment",
+				"EuroHPC and computing"
+			]
+		},
+		"L030": {
+			"main": "AI strategy and rules",
+			"other": [
+				"EuroHPC and computing",
+				"Data",
+				"AI adoption",
+				"Models"
+			]
+		},
+		"L031": {
+			"main": "AI strategy and rules",
+			"other": [
+				"AI adoption",
+				"Models"
+			]
+		},
+		"L032": {
+			"main": "AI strategy and rules",
+			"other": [
+				"EuroHPC and computing",
+				"Models"
+			]
+		},
+		"L037": {
+			"main": "EuroHPC and computing",
+			"other": [
+				"EU investment"
+			]
+		},
+		"L042": {
+			"main": "AI strategy and rules",
+			"other": []
+		},
+		"L044": {
+			"main": "EuroHPC and computing",
+			"other": []
+		},
+		"L046": {
+			"main": "AI strategy and rules",
+			"other": [
+				"Chips",
+				"EuroHPC and computing"
+			]
+		},
+		"L050": {
+			"main": "AI strategy and rules",
+			"other": [
+				"EU investment",
+				"Models"
+			]
+		},
+		"L048": {
+			"main": "EuroHPC and computing",
+			"other": [
+				"AI strategy and rules",
+				"AI adoption",
+				"Models",
+				"Data"
+			]
+		},
+		"L049": {
+			"main": "Chips",
+			"other": [
+				"EuroHPC and computing",
+				"AI strategy and rules"
+			]
+		},
+		"L047": {
+			"main": "AI strategy and rules",
+			"other": [
+				"EU investment"
+			]
+		},
+		"I005": {
+			"main": "EU investment",
+			"other": [
+				"EuroHPC and computing"
+			]
+		},
+		"I006": {
+			"main": "EU investment",
+			"other": [
+				"EuroHPC and computing"
+			]
+		},
+		"G001": {
+			"main": "EuroHPC and computing",
+			"other": [
+				"Models"
+			]
+		},
+		"G002": {
+			"main": "EuroHPC and computing",
+			"other": []
+		},
+		"P001": {
+			"main": "EuroHPC and computing",
+			"other": []
+		},
+		"P002": {
+			"main": "EuroHPC and computing",
+			"other": []
+		},
+		"P003": {
+			"main": "EuroHPC and computing",
+			"other": []
+		},
+		"G003": {
+			"main": "Chips",
+			"other": []
+		},
+		"G006": {
+			"main": "Data",
+			"other": [
+				"Models"
+			]
+		},
+		"P004": {
+			"main": "EU investment",
+			"other": []
+		},
+		"C001": {
+			"main": null,
+			"other": [
+				"EuroHPC and computing"
+			]
+		},
+		"C002": {
+			"main": null,
+			"other": [
+				"Models",
+				"EuroHPC and computing",
+				"Chips"
+			]
+		},
+		"C003": {
+			"main": null,
+			"other": [
+				"EuroHPC and computing",
+				"Data",
+				"AI adoption",
+				"Chips",
+				"Models"
+			]
+		},
+		"C004": {
+			"main": null,
+			"other": [
+				"EuroHPC and computing"
+			]
+		},
+		"C005": {
+			"main": null,
+			"other": [
+				"EuroHPC and computing"
+			]
+		},
+		"C006": {
+			"main": "EU investment",
+			"other": []
+		},
+		"C007": {
+			"main": "EU investment",
+			"other": []
+		},
+		"C018": {
+			"main": null,
+			"other": [
+				"EuroHPC and computing"
+			]
+		},
+		"C011": {
+			"main": "EU investment",
+			"other": []
+		},
+		"C012": {
+			"main": "Models",
+			"other": [
+				"AI adoption"
+			]
+		},
+		"L033": {
+			"main": "Models",
+			"other": []
+		},
+		"L034": {
+			"main": "Models",
+			"other": []
+		},
+		"L035": {
+			"main": "Models",
+			"other": [
+				"EuroHPC and computing"
+			]
+		},
+		"L038": {
+			"main": "EU investment",
+			"other": []
+		},
+		"L039": {
+			"main": "EU investment",
+			"other": []
+		},
+		"C013": {
+			"main": "EU investment",
+			"other": []
+		},
+		"C014": {
+			"main": "EU investment",
+			"other": [
+				"EuroHPC and computing",
+				"Data",
+				"AI adoption"
+			]
+		},
+		"C015": {
+			"main": "EU investment",
+			"other": []
+		},
+		"C023": {
+			"main": null,
+			"other": [
+				"EuroHPC and computing"
+			]
+		},
+		"P005": {
+			"main": "EU investment",
+			"other": []
+		},
+		"C027": {
+			"main": "EU investment",
+			"other": [
+				"EuroHPC and computing"
+			]
+		},
+		"C028": {
+			"main": "EU investment",
+			"other": []
+		},
+		"B001": {
+			"main": "AI adoption",
+			"other": []
+		},
+		"B002": {
+			"main": "AI adoption",
+			"other": []
+		},
+		"B003": {
+			"main": "AI adoption",
+			"other": []
+		},
+		"B004": {
+			"main": "AI adoption",
+			"other": []
+		},
+		"B005": {
+			"main": "AI adoption",
+			"other": []
+		},
+		"B006": {
+			"main": "AI adoption",
+			"other": []
+		},
+		"B007": {
+			"main": "EuroHPC and computing",
+			"other": []
+		},
+		"B008": {
+			"main": "EuroHPC and computing",
+			"other": []
+		},
+		"L036": {
+			"main": "Models",
+			"other": []
+		},
+		"B009": {
+			"main": "EuroHPC and computing",
+			"other": [
+				"EU investment"
+			]
+		},
+		"B010": {
+			"main": "EU investment",
+			"other": [
+				"EuroHPC and computing"
+			]
+		},
+		"B011": {
+			"main": "Models",
+			"other": [
+				"EU investment"
+			]
+		},
+		"B012": {
+			"main": "EU investment",
+			"other": []
+		},
+		"B013": {
+			"main": "EU investment",
+			"other": []
+		},
+		"B014": {
+			"main": "EU investment",
+			"other": []
+		},
+		"B017": {
+			"main": "EU investment",
+			"other": []
+		},
+		"B018": {
+			"main": "EU investment",
+			"other": []
+		},
+		"B015": {
+			"main": "Data",
+			"other": []
+		},
+		"B023": {
+			"main": "Data",
+			"other": [
+				"EuroHPC and computing"
+			]
+		},
+		"B016": {
+			"main": "Models",
+			"other": []
+		},
+		"B022": {
+			"main": "EuroHPC and computing",
+			"other": []
+		},
+		"B020": {
+			"main": "EuroHPC and computing",
+			"other": []
+		},
+		"B021": {
+			"main": "EuroHPC and computing",
+			"other": []
+		}
+	}
+}

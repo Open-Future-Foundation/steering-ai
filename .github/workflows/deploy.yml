@@ -1,0 +1,69 @@
+# Build the site on every commit to main (a push, a CMS save or a Studio save)
+# and copy it to the web server.
+name: Deploy
+
+# Never on pull requests: a fork must not be able to reach the server's key.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer commit replaces a deploy that is still running.
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # A manual run from any other branch builds nothing and reaches nothing.
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+        env:
+          SITE_URL: https://steering-ai.openfuture.eu
+
+      - name: Copy to the server
+        # Where the site lives is kept in the repository's secrets, not here.
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          # A build with no home page is a broken build: don't clear the site for it.
+          test -s build/index.html
+
+          # --delete clears whatever the build no longer has, and the key reaches
+          # more than this site. So the folder must be this site's own, given in
+          # full: a missing or mistyped secret stops here instead of clearing
+          # somewhere else.
+          case "$DEPLOY_PATH" in
+            *..*) echo "DEPLOY_PATH must not contain '..'"; exit 1 ;;
+            /*/steering-ai) ;;
+            *) echo "DEPLOY_PATH must be the full path of the steering-ai folder"; exit 1 ;;
+          esac
+          test -n "$DEPLOY_HOST" && test -n "$DEPLOY_USER"
+
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy
+          chmod 600 ~/.ssh/deploy
+          # The server's own keys. A server that answers with any other is refused.
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+          rsync -rltz --delete --exclude .DS_Store \
+            -e "ssh -l $DEPLOY_USER -i $HOME/.ssh/deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
+            build/ "$DEPLOY_HOST:$DEPLOY_PATH/"

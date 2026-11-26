@@ -1,0 +1,56 @@
+{
+	"name": "Steering AI Observatory",
+	"logo": "/src/lib/assets/images/logo.png",
+	"footer_logo": "/src/lib/assets/images/sai.svg",
+	"menu": [
+		{
+			"label": "Home",
+			"link": "/"
+		},
+		{
+			"label": "About",
+			"link": "/about"
+		},
+		{
+			"label": "Explore",
+			"link": "/explore"
+		},
+		{
+			"label": "Essays",
+			"link": "/essays"
+		}
+	],
+	"footer_menu": [
+		{
+			"label": "About",
+			"link": "/about"
+		},
+		{
+			"label": "Contact",
+			"link": "mailto:hello@openfuture.eu"
+		},
+		{
+			"label": "Privacy statement",
+			"link": "https://openfuture.eu/privacy/"
+		}
+	],
+	"social": [
+		{
+			"network": "linkedin",
+			"link": "https://www.linkedin.com/"
+		},
+		{
+			"network": "bluesky",
+			"link": "https://bsky.app/"
+		},
+		{
+			"network": "mastodon",
+			"link": "https://mastodon.social/"
+		},
+		{
+			"network": "rss",
+			"link": "https://example.com/rss.xml"
+		}
+	],
+	"footer_note": "This is an [Open Future](https://openfuture.eu/) project.\n\nUnless otherwise indicated, all content is published under the [Creative Commons Attribution License](https://creativecommons.org/licenses/by/4.0/).\n\nWebsite by [Revisual Labs](https://revisual.co)."
+}

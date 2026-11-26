@@ -1,0 +1,61 @@
+{
+	"hero": {
+		"headline": [
+			"Tracking How Investment",
+			"Shapes AI Development"
+		],
+		"button_label": "Explore the EU’s AI Industrial Policy",
+		"link": "/explore"
+	},
+	"mission": {
+		"heading": "Investment in AI \nshapes Europe's future.",
+		"heading_accent": "Oversight must keep pace.",
+		"body": "As EU institutions and governments increase their spending on AI, new questions emerge: Does public funding translate into public value? Who benefits from AI investments, and under what conditions?\n\nSteering AI analyses funding flows, procurement choices, and policy frameworks in order to help steer resources towards outcomes that serve the public interest.",
+		"button_label": "About",
+		"link": "/about"
+	},
+	"explore": {
+		"heading": "Explore the Landscape",
+		"views": [
+			{
+				"title": "See the bigger picture.",
+				"description": "Laws and strategies, funds and programmes, institutions, infrastructure and companies each appear as a node. The links show how they relate to one another. Select an entity and trace its connections across the EU's AI landscape.",
+				"button_label": "View network",
+				"link": "/explore",
+				"image": "/src/lib/assets/images/network-preview.mp4"
+			},
+			{
+				"title": "See how it unfolded.",
+				"description": "The same data, visualised over time: when funding was announced, when capital programmes were launched, and how Europe’s AI investment landscape took shape.",
+				"button_label": "View timeline",
+				"link": "/explore?view=timeline",
+				"image": "/src/lib/assets/images/timeline-preview.mp4"
+			}
+		]
+	},
+	"essays": {
+		"show": false,
+		"heading": "Visual essays",
+		"button_label": "Explore",
+		"items": [
+			{
+				"image": "",
+				"link": "",
+				"teaser": "Mapping the public and private money flowing into the systems that power AI.",
+				"title": "Who is funding Europe’s AI infrastructure?"
+			}
+		]
+	},
+	"newsletter": {
+		"show": false,
+		"heading": "Stay close to the numbers.",
+		"description": "Get new visual essays, research and updates from the AI Observatory in your inbox.",
+		"button_label": "Subscribe",
+		"image": "/src/lib/assets/images/newsletter.webp"
+	},
+	"seo": {
+		"title": "Steering AI Observatory",
+		"description": "Steering AI maps funding, actors and relationships in European AI investment, so the public can see what is being built and ask whether it serves them.",
+		"image": "/src/lib/assets/images/share-card-homepage-about.webp"
+	}
+}

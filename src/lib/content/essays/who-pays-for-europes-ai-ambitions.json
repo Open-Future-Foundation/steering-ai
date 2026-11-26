@@ -1,0 +1,94 @@
+{
+	"title": "Who pays for Europe’s AI ambitions?",
+	"published": true,
+	"date": "2026-10-01",
+	"author": "Author name",
+	"number": 2,
+	"theme": "Funding flows",
+	"tags": [
+		"AI governance",
+		"Europe",
+		"Investment & power"
+	],
+	"teaser": "Following the money reveals who holds the power to shape what AI gets built, and who gets to decide.",
+	"cover": {
+		"image": "",
+		"description": "",
+		"caption": "A space for adding text for the image caption"
+	},
+	"intro": "Europe’s AI ambitions are increasingly being built through complex funding arrangements that draw private capital into public infrastructure. Following the money reveals **who holds the power to shape what AI gets built — and who gets to decide.**",
+	"blocks": [
+		{
+			"type": "figures",
+			"items": [
+				{
+					"value": "€20bn",
+					"label": "Announced for AI Gigafactories",
+					"image": ""
+				},
+				{
+					"value": "€1bn",
+					"label": "Initial EU funding for deployment",
+					"image": ""
+				},
+				{
+					"value": "73%",
+					"label": "Share of European AI investment attributed to private investment in 2023",
+					"image": ""
+				},
+				{
+					"value": "17%",
+					"label": "Maximum share of facility computing capacity each participating public entity would purchase",
+					"image": ""
+				}
+			]
+		},
+		{
+			"type": "text",
+			"body": "## The gap between ambition and allocation\n\nThe year 2025 began with a momentous announcement. At the AI Action Summit in Paris, President von der Leyen announced a new European fund of €20 billion for AI Gigafactories. A year later, this political ambition translated into operative law, creating a legal basis for establishing and operating these facilities.\n\nEach Gigafactory requires an investment of at least €4–5 billion. In comparison, the EU’s full contribution to the European High-Performance Computing Joint Undertaking (EuroHPC JU) is only €4.1 billion — covering existing supercomputing, AI Factories, Gigafactories and quantum computing.\n\nThese facilities are intended to secure Europe’s access to large-scale computing power and strengthen AI sovereignty. But how will this infrastructure be built? And, more importantly, who will pay for it?\n\n## The announced funding is not the same as money already committed.\n\nWhile the EU announced a fund of €20 billion, the initial deployment was only €1 billion, with a further €4 billion envisaged for a subsequent expansion phase, subject to the adoption of the post-2027 EU budget."
+		},
+		{
+			"type": "quote",
+			"text": "It is investment, not just regulation, that now decides what kind of AI Europe gets.",
+			"attribution": ""
+		},
+		{
+			"type": "chart",
+			"image": "",
+			"description": "",
+			"title": "Public ambition, private capital",
+			"text": "Public funding increasingly acts as a mechanism for mobilising private investment, rather than directly financing the full cost of infrastructure."
+		},
+		{
+			"type": "image",
+			"image": "",
+			"description": "",
+			"caption": "Caption for a small image",
+			"size": "small"
+		},
+		{
+			"type": "text",
+			"body": "## The structure behind the investment\n\nEuroHPC Joint Undertaking has become the central mechanism for channelling government funds and mobilising private capital to build Europe’s AI infrastructure. Yet when it was founded, its purpose was much narrower: to develop and operate a world-class high-performance computing infrastructure serving research, industry and the public sector.\n\n## From supercomputing to AI sovereignty\n\nIn the original 2018 regulation, AI appeared only in passing, as one of several technologies expected to underpin future lead markets. Four amendments later, the Joint Undertaking occupies a much more consequential position in European AI industrial policy."
+		}
+	],
+	"references": [
+		{
+			"title": "Council Regulation (EU) 2021/1173",
+			"description": "Establishing the European High Performance Computing Joint Undertaking.",
+			"link": "https://eur-lex.europa.eu/eli/reg/2021/1173/oj",
+			"link_label": "Read the regulation"
+		},
+		{
+			"title": "European Commission — AI Continent Action Plan",
+			"description": "Policy context for European AI infrastructure and investment.",
+			"link": "https://digital-strategy.ec.europa.eu/en/library/ai-continent-action-plan",
+			"link_label": "Visit source"
+		},
+		{
+			"title": "European High-Performance Computing Joint Undertaking",
+			"description": "Background on the Joint Undertaking’s mandate, structure and activities.",
+			"link": "https://eurohpc-ju.europa.eu/",
+			"link_label": "Explore resource"
+		}
+	]
+}

@@ -1,0 +1,533 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+app_title: Steering AI Observatory
+
+backend:
+  name: github
+  repo: Revisual-Labs/open-future-archive
+  branch: main
+  # Editors sign in with a GitHub token; there is no OAuth client behind this site.
+  auth_methods: [token]
+
+media_folder: /src/lib/assets/images
+public_folder: /src/lib/assets/images
+
+media_libraries:
+  all:
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 2048
+        height: 2048
+      svg:
+        optimize: true
+    max_file_size: 10485760
+    slugify_filename: true
+
+field_defaults:
+  richtext:
+    minimal: true
+    modes: [rich_text]
+    buttons: [bold, italic, link]
+    editor_components: []
+
+output:
+  json:
+    indent_style: tab
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: essays
+    label: Essays
+    label_singular: Essay
+    icon: article
+    folder: /src/lib/content/essays
+    extension: json
+    format: json
+    preview_path: /essays/{{slug}}
+    sortable_fields: [date, title]
+    fields:
+      - name: title
+        label: Title
+        widget: string
+        hint: Also sets the essay's web address, so choose it before the essay is published.
+
+      - name: published
+        label: Published
+        widget: boolean
+        default: false
+        hint: Off keeps the essay out of the lists. It can still be opened at its address for review.
+
+      - name: date
+        label: Date
+        widget: datetime
+        type: date
+        hint: Shown as month and year in the byline.
+
+      - name: author
+        label: Author
+        widget: string
+
+      - name: number
+        label: Essay number
+        widget: number
+        value_type: int
+        min: 1
+        required: false
+        hint: Shown as “Essay 02” above the title.
+
+      - name: theme
+        label: Theme
+        widget: string
+        required: false
+        hint: Follows the number above the title, for example “Funding flows”.
+
+      - name: tags
+        label: Tags
+        widget: list
+        label_singular: tag
+        required: false
+        max: 4
+        hint: Shown as black labels above the title. Keep each to one or two words.
+
+      - name: teaser
+        label: Teaser
+        widget: text
+        hint: One sentence shown on the essay cards and in search results.
+
+      - name: cover
+        label: Cover image
+        widget: object
+        fields:
+          - name: image
+            label: Image
+            widget: image
+            required: false
+            hint: Shown full width under the title. Use a wide image, at least 1300 pixels across.
+          - name: description
+            label: Image description
+            widget: string
+            required: false
+            hint: Describe the image for people who use a screen reader.
+          - name: caption
+            label: Caption
+            widget: string
+            required: false
+            hint: Shown in grey under the image.
+
+      - name: intro
+        label: Introduction
+        widget: richtext
+        hint: The large grey text under the cover. Make the words that should stand out **bold** and they show in black.
+
+      - name: blocks
+        label: Body
+        label_singular: block
+        widget: list
+        collapsed: auto
+        comment: The essay, block by block. Use **Text** for paragraphs and subheadings. Add a quote, key figures, an image or a chart between them, and drag blocks to reorder them.
+        types:
+          - name: text
+            label: Text
+            fields:
+              - name: body
+                label: Text
+                widget: richtext
+                minimal: false
+                buttons: [bold, italic, link, heading-two, bulleted-list, numbered-list]
+                hint: Select **Heading** in the toolbar for a subheading.
+
+          - name: quote
+            label: Quote
+            fields:
+              - name: text
+                label: Quote
+                widget: text
+                hint: Shown large, white on black. Quotation marks are added for you.
+              - name: attribution
+                label: Who said it
+                widget: string
+                required: false
+
+          - name: figures
+            label: Key figures
+            fields:
+              - name: items
+                label: Figures
+                label_singular: figure
+                widget: list
+                min: 1
+                max: 4
+                summary: '{{value}} {{label}}'
+                collapsed: auto
+                fields:
+                  - name: value
+                    label: Number
+                    widget: string
+                    hint: For example €20bn or 73%.
+                  - name: label
+                    label: What it measures
+                    widget: string
+                  - name: image
+                    label: Image
+                    widget: image
+                    required: false
+                    hint: A small illustration or chart shown above the number.
+
+          - name: image
+            label: Image
+            fields:
+              - name: image
+                label: Image
+                widget: image
+                required: false
+                hint: Leave empty to show a grey frame.
+              - name: description
+                label: Image description
+                widget: string
+                required: false
+                hint: Describe the image for people who use a screen reader.
+              - name: caption
+                label: Caption
+                widget: string
+                required: false
+              - name: size
+                label: Size
+                widget: select
+                default: column
+                options:
+                  - { label: Text width, value: column }
+                  - { label: Full width, value: wide }
+                  - { label: Small, value: small }
+
+          - name: chart
+            label: Chart
+            fields:
+              - name: image
+                label: Chart image
+                widget: image
+                required: false
+                hint: Export the chart as an image. Leave empty to show a grey frame.
+              - name: description
+                label: Chart description
+                widget: string
+                required: false
+                hint: What the chart shows, for people who use a screen reader.
+              - name: title
+                label: Title
+                widget: string
+                required: false
+                hint: Shown in bold under the chart.
+              - name: text
+                label: Text
+                widget: text
+                required: false
+                hint: One or two sentences under the title.
+
+      - name: references
+        label: References
+        label_singular: reference
+        widget: list
+        required: false
+        collapsed: auto
+        summary: '{{title}}'
+        comment: Listed under “References & further reading” at the end of the essay.
+        fields:
+          - name: title
+            label: Title
+            widget: string
+          - name: description
+            label: Description
+            widget: string
+            required: false
+            hint: One line on what it is.
+          - name: link
+            label: Link
+            widget: string
+            type: url
+            required: false
+          - name: link_label
+            label: Link text
+            widget: string
+            required: false
+            hint: For example “Read the regulation”. Shows “Visit source” when empty.
+
+singletons:
+  - name: about
+    label: About page
+    icon: info
+    file: /src/lib/content/about.json
+    fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: date
+        label: Effective date
+        widget: datetime
+        type: date
+        required: false
+        hint: Shown under the title. Leave empty to hide it.
+      - name: body
+        label: Text
+        widget: richtext
+        minimal: false
+        buttons: [bold, italic, link, heading-two, bulleted-list, numbered-list]
+        hint: Select **Heading** in the toolbar to start a section.
+      - name: methodology
+        label: Methodology
+        widget: object
+        required: false
+        comment: How the network map and the timeline were made. Shown at the end of the About page, and under **Methodology** on the Explore page.
+        fields:
+          - name: heading
+            label: Heading
+            widget: string
+            hint: The section heading on the About page.
+          - name: body
+            label: Text
+            widget: richtext
+            minimal: false
+            buttons: [bold, italic, link, heading-three, bulleted-list, numbered-list]
+            hint: Select **Heading** in the toolbar to start a part. Leave empty to hide the section.
+
+  - name: homepage
+    label: Homepage
+    icon: home
+    file: /src/lib/content/home.json
+    fields:
+      - name: hero
+        label: Hero
+        widget: object
+        comment: The headline and button over the map at the top of the page. The map is drawn from the data.
+        fields:
+          - name: headline
+            label: Headline
+            widget: list
+            label_singular: line
+            min: 1
+            max: 4
+            hint: Each line becomes its own black block. Keep lines short so they fit on a phone.
+          - name: button_label
+            label: Button label
+            widget: string
+            required: false
+            hint: Leave empty to hide the button.
+          - name: link
+            label: Button link
+            widget: string
+            required: false
+            hint: A page on this site such as /explore, or a full web address.
+            pattern:
+              - '^(/|#|https?://|mailto:)'
+              - Start with / for a page on this site, or with https:// for another website.
+
+      - name: mission
+        label: Mission
+        widget: object
+        comment: The “About us” section. The **About us** menu link lands here.
+        fields:
+          - name: heading
+            label: Heading
+            widget: text
+            hint: Press Enter where a new line should start.
+          - name: heading_accent
+            label: Last line of the heading, in grey
+            widget: string
+            required: false
+          - name: body
+            label: Text
+            widget: richtext
+          - name: button_label
+            label: Button label
+            widget: string
+            required: false
+            hint: Leave empty to hide the button.
+          - name: link
+            label: Button link
+            widget: string
+            required: false
+            hint: A page on this site such as /about, or a full web address.
+            pattern:
+              - '^(/|#|https?://|mailto:)'
+              - Start with / for a page on this site, or with https:// for another website.
+
+      - name: explore
+        label: Explore the data
+        widget: object
+        comment: One block for each interactive view of the data.
+        fields:
+          - name: heading
+            label: Section heading
+            widget: string
+          - name: views
+            label: Views
+            widget: list
+            label_singular: view
+            min: 1
+            summary: '{{title}}'
+            thumbnail: image
+            collapsed: auto
+            fields:
+              - name: title
+                label: Title
+                widget: string
+              - name: description
+                label: Description
+                widget: text
+              - name: button_label
+                label: Button label
+                widget: string
+              - name: link
+                label: Button link
+                widget: string
+                hint: A page on this site such as /explore, or a full web address.
+                pattern:
+                  - '^(/|#|https?://|mailto:)'
+                  - Start with / for a page on this site, or with https:// for another website.
+              - name: image
+                label: Preview image or video
+                widget: file
+                accept: image/*,video/mp4,video/webm
+                required: false
+                hint: A picture, or a short silent MP4 video that plays on a loop. Keep videos under 10 MB. Leave empty to show a blank frame.
+
+      - name: essays
+        label: Visual essays
+        widget: object
+        comment: Shows the three newest published essays from **Essays**, with a link to the rest. To add or change an essay, open **Essays** in the sidebar.
+        fields:
+          - name: show
+            label: Show this section
+            widget: boolean
+            default: true
+          - name: heading
+            label: Section heading
+            widget: string
+          - name: button_label
+            label: Button label
+            widget: string
+            hint: The same button appears under every essay.
+
+      - name: newsletter
+        label: Newsletter
+        widget: object
+        comment: The sign-up box near the end of the page. The **Get involved** menu link lands here.
+        fields:
+          - name: show
+            label: Show this section
+            widget: boolean
+            default: true
+          - name: heading
+            label: Heading
+            widget: string
+          - name: description
+            label: Description
+            widget: text
+          - name: button_label
+            label: Button label
+            widget: string
+          - name: image
+            label: Image
+            widget: image
+            required: false
+
+      - name: seo
+        label: Search and sharing
+        widget: object
+        collapsed: true
+        comment: How the page appears in search results and when a link to it is shared.
+        fields:
+          - name: title
+            label: Page title
+            widget: string
+            maxlength: 60
+            hint: Shows in the browser tab and as the headline in search results.
+          - name: description
+            label: Description
+            widget: text
+            maxlength: 160
+            hint: The short text under the title in search results.
+          - name: image
+            label: Sharing image
+            widget: image
+            required: false
+            hint: Shown when the page is shared on social media. 1200 × 630 pixels works best.
+
+  - name: site
+    label: Site settings
+    icon: settings
+    file: /src/lib/content/site.json
+    fields:
+      - name: name
+        label: Site name
+        widget: string
+        hint: Used wherever the site refers to itself, including the browser tab.
+      - name: logo
+        label: Logo
+        widget: image
+        hint: Shown at the top of every page.
+      - name: footer_logo
+        label: Footer logo
+        widget: image
+      - name: menu
+        label: Menu
+        widget: list
+        label_singular: link
+        max: 6
+        summary: '{{label}}'
+        collapsed: auto
+        comment: The links at the top of the page.
+        fields:
+          - name: label
+            label: Label
+            widget: string
+          - name: link
+            label: Link
+            widget: string
+            hint: A section such as #about, a page such as /explore, or a full web address.
+            pattern:
+              - '^(/|#|https?://|mailto:)'
+              - Start with # for a section, / for a page on this site, or https:// for another website.
+      - name: footer_menu
+        label: Footer menu
+        widget: list
+        label_singular: link
+        summary: '{{label}}'
+        collapsed: auto
+        fields:
+          - name: label
+            label: Label
+            widget: string
+          - name: link
+            label: Link
+            widget: string
+            pattern:
+              - '^(/|#|https?://|mailto:)'
+              - Start with # for a section, / for a page on this site, or https:// for another website.
+      - name: social
+        label: Social links
+        widget: list
+        label_singular: social link
+        summary: '{{network}}'
+        collapsed: auto
+        fields:
+          - name: network
+            label: Network
+            widget: select
+            options:
+              - { label: LinkedIn, value: linkedin }
+              - { label: Bluesky, value: bluesky }
+              - { label: Mastodon, value: mastodon }
+              - { label: RSS feed, value: rss }
+          - name: link
+            label: Link
+            widget: string
+            type: url
+      - name: footer_note
+        label: Footer note
+        widget: richtext
+        hint: The small print at the bottom of every page, such as the licence.

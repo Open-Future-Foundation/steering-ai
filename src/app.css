@@ -1,0 +1,343 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn-svelte/tailwind.css';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/inter-tight';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+	--background: oklch(1 0 0);
+	--foreground: oklch(0.145 0 0);
+	--card: oklch(1 0 0);
+	--card-foreground: oklch(0.145 0 0);
+	--popover: oklch(1 0 0);
+	--popover-foreground: oklch(0.145 0 0);
+	--primary: oklch(0.205 0 0);
+	--primary-foreground: oklch(0.985 0 0);
+	--secondary: oklch(0.97 0 0);
+	--secondary-foreground: oklch(0.205 0 0);
+	--muted: oklch(0.97 0 0);
+	--muted-foreground: oklch(0.556 0 0);
+	--accent: oklch(0.97 0 0);
+	--accent-foreground: oklch(0.205 0 0);
+	--destructive: oklch(0.577 0.245 27.325);
+	--border: oklch(0.922 0 0);
+	--input: oklch(0.922 0 0);
+	--ring: oklch(0.708 0 0);
+	--radius: 0.625rem;
+	/* Brand palette for the editorial pages (homepage, essays). */
+	--brand-orange: #ff582e;
+	/* A solid pale orange behind what is picked: the view switch's current view. */
+	--brand-peach: #ffbcab;
+	--brand-blue: #4facf0;
+	--brand-grey: #ececec;
+	--brand-muted: #b9b9b9;
+	/* Hairlines on the data pages: the rail, the panel, inputs, chips and square buttons. The soft one frames what is secondary. */
+	--brand-line: #d3d0d0;
+	--brand-line-soft: #c3c5c7;
+	/* The homepage hero's quiet map: every entity a grey dot. */
+	--hero-dot: #a3a3a3;
+	/* Network canvas: structure is a mid grey, near-black in focus. */
+	--graph-edge: #7d7d7d;
+	--graph-edge-strong: #222222;
+	/* Other relationships: a dark grey, dotted and faint, a step behind structure. */
+	--graph-note: #555555;
+	--graph-note-strong: #333333;
+	/* Money is the one relationship with its own colour: the capital orange. */
+	--graph-money: #ff582e;
+	--graph-money-strong: #d9431b;
+	/* Policy-making lines are the milestones' blue, dashed. */
+	--graph-law: #2f78b3;
+	--graph-law-strong: #2f78b3;
+	/* Budget frameworks on the timeline: a grey wash behind every lane, with a dashed edge. */
+	--graph-era: oklch(0.55 0 0 / 4%);
+	--graph-era-strong: oklch(0.55 0 0 / 10%);
+	--graph-era-edge: oklch(0.55 0 0 / 50%);
+}
+
+.dark {
+	--background: oklch(0.145 0 0);
+	--foreground: oklch(0.985 0 0);
+	--card: oklch(0.205 0 0);
+	--card-foreground: oklch(0.985 0 0);
+	--popover: oklch(0.205 0 0);
+	--popover-foreground: oklch(0.985 0 0);
+	--primary: oklch(0.922 0 0);
+	--primary-foreground: oklch(0.205 0 0);
+	--secondary: oklch(0.269 0 0);
+	--secondary-foreground: oklch(0.985 0 0);
+	--muted: oklch(0.269 0 0);
+	--muted-foreground: oklch(0.708 0 0);
+	--accent: oklch(0.269 0 0);
+	--accent-foreground: oklch(0.985 0 0);
+	--destructive: oklch(0.704 0.191 22.216);
+	--border: oklch(1 0 0 / 10%);
+	--input: oklch(1 0 0 / 15%);
+	--ring: oklch(0.556 0 0);
+	--brand-orange: #ff582e;
+	--brand-peach: oklch(0.42 0.1 35);
+	--brand-blue: oklch(0.62 0.14 245);
+	--brand-grey: oklch(0.24 0 0);
+	--brand-muted: oklch(0.55 0 0);
+	--brand-line: oklch(0.45 0 0);
+	--brand-line-soft: oklch(0.36 0 0);
+	--hero-dot: oklch(0.55 0 0);
+	--graph-edge: oklch(0.52 0 0);
+	--graph-edge-strong: oklch(0.85 0 0);
+	--graph-note: oklch(0.62 0 0);
+	--graph-note-strong: oklch(0.75 0 0);
+	--graph-money: oklch(0.62 0.17 36);
+	--graph-money-strong: oklch(0.72 0.18 38);
+	--graph-law: oklch(0.68 0.12 245);
+	--graph-law-strong: oklch(0.68 0.12 245);
+	--graph-era: oklch(0.7 0 0 / 6%);
+	--graph-era-strong: oklch(0.7 0 0 / 14%);
+	--graph-era-edge: oklch(0.7 0 0 / 50%);
+}
+
+@theme inline {
+	--font-sans: 'Inter Variable', sans-serif;
+	--font-display: 'Inter Tight Variable', 'Inter Variable', sans-serif;
+	/* Editorial type sizes that fall between Tailwind's steps: an essay's intro and a key figure. */
+	--text-intro: 1.75rem;
+	--text-intro--line-height: 1.3;
+	--text-figure: 2.5rem;
+	--text-figure--line-height: 1.2;
+	/* The homepage's type: a 40px heading, a 32px essay question, and the running text beside them. */
+	--text-display: 2.5rem;
+	--text-display--line-height: 1.15;
+	--text-title: 2rem;
+	--text-title--line-height: 1.244;
+	--text-lede: 1rem;
+	--text-lede--line-height: 1.24;
+	--text-lede--letter-spacing: 0.02em;
+	/* The same on a phone, where the mobile design sets the headings at 28px and the running text at 14px. */
+	--text-headline: 1.75rem;
+	--text-headline--line-height: 1.15;
+	--text-lede-sm: 0.875rem;
+	--text-lede-sm--line-height: 1.3;
+	--text-lede-sm--letter-spacing: 0.02em;
+	/* The studio's type, at the CMS's size for rows and fields: 15px. */
+	--text-ui: 0.9375rem;
+	--text-ui--line-height: 1.25rem;
+	/* The cover image and the essay tiles keep the design's proportions. */
+	--aspect-cover: 12 / 5;
+	--aspect-tile: 4 / 3;
+	/* The homepage's framed pictures: an explore view's preview, and an essay's cover. */
+	--aspect-view: 549 / 376;
+	--aspect-essay: 460 / 372;
+	/* The homepage hero: a band the design's width and height, no longer the whole first screen; on a phone, taller than wide, as the mobile design draws it. */
+	--aspect-hero: 1295 / 577;
+	--aspect-hero-phone: 430 / 714;
+	/* A call to action's arrow under the pointer: a fresh arrow slides in from the left as the old one leaves, quickly and settling softly, then rests a beat and a half before the next. */
+	--animate-arrow-pass: arrow-pass 1.8s infinite;
+	@keyframes arrow-pass {
+		0% {
+			transform: translateX(0);
+			animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+		}
+		16%,
+		100% {
+			transform: translateX(calc(100% + var(--spacing) * 1.5));
+		}
+	}
+	--color-brand-orange: var(--brand-orange);
+	--color-brand-peach: var(--brand-peach);
+	--color-brand-blue: var(--brand-blue);
+	--color-brand-grey: var(--brand-grey);
+	--color-brand-muted: var(--brand-muted);
+	--color-brand-line: var(--brand-line);
+	--color-brand-line-soft: var(--brand-line-soft);
+	--color-hero-dot: var(--hero-dot);
+	/* A soft drop under the masthead's folded menu. The data pages have no shadows: hairlines part their panels. */
+	--shadow-bar: 0 4px 2px 0 rgb(0 0 0 / 0.1);
+	/* Hard, unblurred offsets: the editorial pages' only shadow. */
+	--shadow-hard-sm: 3px 3px 0 0 var(--foreground);
+	--shadow-hard: 6px 6px 0 0 var(--foreground);
+	/* The strong ease-out for anything arriving: quick off the mark, settling gently. */
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	/* How a side panel arrives, in CSS: close to, but not exactly, the quintOut that DRAWER_IN in src/lib/motion.ts uses. */
+	--ease-drawer: var(--ease-out);
+	--color-ring: var(--ring);
+	--color-input: var(--input);
+	--color-border: var(--border);
+	--color-destructive: var(--destructive);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-accent: var(--accent);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-muted: var(--muted);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-secondary: var(--secondary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-primary: var(--primary);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-popover: var(--popover);
+	--color-card-foreground: var(--card-foreground);
+	--color-card: var(--card);
+	--color-foreground: var(--foreground);
+	--color-background: var(--background);
+	--color-graph-edge: var(--graph-edge);
+	--color-graph-edge-strong: var(--graph-edge-strong);
+	--color-graph-note: var(--graph-note);
+	--color-graph-note-strong: var(--graph-note-strong);
+	--color-graph-money: var(--graph-money);
+	--color-graph-money-strong: var(--graph-money-strong);
+	--color-graph-law: var(--graph-law);
+	--color-graph-law-strong: var(--graph-law-strong);
+	--color-graph-era: var(--graph-era);
+	--color-graph-era-strong: var(--graph-era-strong);
+	--color-graph-era-edge: var(--graph-era-edge);
+	--radius-sm: calc(var(--radius) * 0.6);
+	--radius-md: calc(var(--radius) * 0.8);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) * 1.4);
+	--radius-2xl: calc(var(--radius) * 1.8);
+	--radius-3xl: calc(var(--radius) * 2.2);
+	--radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * The data pages' rhythm, in one place. Every length is a multiple of 4px
+ * (0.25rem), the same grid as Tailwind's own scale, so a value changed here
+ * moves the rail, the bars and the canvas chrome together. Used as plain
+ * utilities: `pl-gutter`, `w-rail`, `h-control`, `top-canvas`.
+ */
+@theme static {
+	/* Page edge to content on the editorial pages, and on a phone's data pages; it widens with the screen below. */
+	--spacing-gutter: 1rem;
+	/* The filter rail, its 28px edge included: room for the longest key label on one line. */
+	--spacing-rail: 17.5rem;
+	/* The search box. */
+	--spacing-control: 2.75rem;
+	/* The squares on the canvas: rail, zoom and link buttons, and the view switch beside them. */
+	--spacing-tool: 2.25rem;
+	/* Controls sit this far in from the canvas edge; more on a desktop, below. */
+	--spacing-canvas: 1rem;
+	/* The timeline starts below the canvas's row of squares: the inset, the squares, the inset again. */
+	--spacing-toolbar: calc(var(--spacing-canvas) * 2 + var(--spacing-tool));
+	/* Clear of the bottom edge: the canvas inset, or a phone's home indicator where that is taller. */
+	--spacing-safe-bottom: max(var(--spacing-canvas), env(safe-area-inset-bottom));
+	/* Between the rail's stacked blocks: the search, each key, the folding rows at the foot. (Not `block`: that name would turn `inline-block` into a width.) */
+	--spacing-stack: 1.5rem;
+	/* Editorial pages: the page's outer width and the reading column inside it. */
+	--spacing-page: 90rem;
+	--spacing-measure: 40rem;
+	/* A list of essay cards: cover and text side by side. */
+	--spacing-list: 60rem;
+	/* The homepage's showcase rows: the explore views and the essays, text beside a framed picture. */
+	--spacing-showcase: 65.5rem;
+	/* Between the homepage's bands: the mission above and below, the essays below the rule. Tighter on a phone, below. */
+	--spacing-band: 4rem;
+	/* The shortest the homepage hero gets, so a phone still has room for the glass and the headline. */
+	--spacing-hero: 26rem;
+	/* How wide the homepage headline runs on a phone before it breaks into another box. */
+	--spacing-hero-headline: 22rem;
+	/* Above an article and below it, before the footer; wider on a desktop, below. */
+	--spacing-headroom: 3rem;
+	/* Between an article's blocks: a text, a quote, a chart. */
+	--spacing-flow: 2.5rem;
+}
+
+/* The edges widen with the screen; a phone keeps its room for content. */
+@media (width >= theme(--breakpoint-sm)) {
+	:root {
+		--spacing-gutter: 2rem;
+	}
+}
+@media (width >= theme(--breakpoint-md)) {
+	:root {
+		--spacing-canvas: 1.75rem;
+		--spacing-band: 9rem;
+	}
+}
+@media (width >= theme(--breakpoint-lg)) {
+	:root {
+		--spacing-gutter: 4.5rem;
+		--spacing-headroom: 6rem;
+		--spacing-flow: 4rem;
+	}
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	body {
+		@apply bg-background text-foreground;
+	}
+	html {
+		@apply font-sans;
+	}
+}
+
+/* The diagonal stripes that part the homepage's sections: a quiet grey, not a black band. */
+@utility hatch-rule {
+	background-image: repeating-linear-gradient(
+		120deg,
+		color-mix(in srgb, var(--foreground) 35%, transparent) 0 1.5px,
+		transparent 1.5px 6px
+	);
+}
+
+/* A panel of controls: everything in it that can be clicked says so under the pointer. */
+@utility pointer-controls {
+	& :is(button, a, summary, [role='button']):not(:disabled) {
+		cursor: pointer;
+	}
+}
+
+/*
+ * The studio wears the CMS's clothes, so the two read as one tool: its
+ * blue-grey palette, blue accent, tight corners and typeface, light or dark
+ * as the CMS is. The class sits on the page's root while the studio is open
+ * (see src/lib/studio/theme.ts), so menus and popovers drawn outside the
+ * studio's own element are themed too.
+ */
+.studio {
+	color-scheme: light;
+	/* The primitives round to the 2xl step, which this brings to the CMS's 4px. */
+	--radius: calc(0.25rem / 1.8);
+	--background: hsl(210 5% 98%);
+	--foreground: hsl(210 5% 25%);
+	--card: hsl(210 5% 98%);
+	--card-foreground: hsl(210 5% 25%);
+	--popover: hsl(210 5% 100%);
+	--popover-foreground: hsl(210 5% 25%);
+	--primary: hsl(210 80% 40%);
+	--primary-foreground: hsl(210 10% 100%);
+	--secondary: hsl(210 5% 92%);
+	--secondary-foreground: hsl(210 5% 25%);
+	--muted: hsl(210 5% 92%);
+	--muted-foreground: hsl(210 5% 45%);
+	--accent: hsl(210 5% 92%);
+	--accent-foreground: hsl(210 5% 25%);
+	--destructive: hsl(0 70% 42%);
+	--border: hsl(210 5% 80%);
+	--input: hsl(210 5% 72%);
+	--ring: hsl(210 80% 40%);
+}
+.studio.dark {
+	color-scheme: dark;
+	--background: hsl(210 10% 10%);
+	--foreground: hsl(210 10% 75%);
+	--card: hsl(210 10% 10%);
+	--card-foreground: hsl(210 10% 75%);
+	--popover: hsl(210 10% 13%);
+	--popover-foreground: hsl(210 10% 75%);
+	--primary: hsl(210 100% 40%);
+	--primary-foreground: hsl(210 10% 100%);
+	--secondary: hsl(210 10% 16%);
+	--secondary-foreground: hsl(210 10% 75%);
+	--muted: hsl(210 10% 16%);
+	--muted-foreground: hsl(210 10% 55%);
+	--accent: hsl(210 10% 18%);
+	--accent-foreground: hsl(210 10% 85%);
+	--destructive: hsl(0 85% 68%);
+	--border: hsl(210 10% 20%);
+	--input: hsl(210 10% 24%);
+	--ring: hsl(210 100% 50%);
+}
+.studio body {
+	font-family: 'Source Sans 3 Variable', system-ui, sans-serif;
+}

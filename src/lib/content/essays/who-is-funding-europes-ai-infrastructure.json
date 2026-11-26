@@ -1,0 +1,26 @@
+{
+	"title": "Who is funding Europe’s AI infrastructure?",
+	"published": true,
+	"date": "2026-09-01",
+	"author": "Author name",
+	"number": 1,
+	"theme": "Funding flows",
+	"tags": [
+		"Europe",
+		"Infrastructure"
+	],
+	"teaser": "Mapping the public and private money flowing into the systems that power AI.",
+	"cover": {
+		"image": "",
+		"description": "",
+		"caption": ""
+	},
+	"intro": "Mapping the public and private money flowing into the systems that power AI.",
+	"blocks": [
+		{
+			"type": "text",
+			"body": "This essay is still being written. Replace this text with the essay, block by block."
+		}
+	],
+	"references": []
+}
