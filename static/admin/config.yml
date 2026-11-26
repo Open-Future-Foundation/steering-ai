@@ -280,7 +280,7 @@ singletons:
       - name: methodology
         label: Methodology
         widget: object
-        required: false
+        # Always there: an optional group gets a switch in the CMS, and switching it off removes the text from the site.
         comment: How the network map and the timeline were made. Shown at the end of the About page, and under **Methodology** on the Explore page.
         fields:
           - name: heading
@@ -291,6 +291,7 @@ singletons:
             label: Text
             widget: richtext
             minimal: false
+            required: false
             buttons: [bold, italic, link, heading-three, bulleted-list, numbered-list]
             hint: Select **Heading** in the toolbar to start a part. Leave empty to hide the section.
 
