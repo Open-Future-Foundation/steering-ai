@@ -12,7 +12,7 @@
 import type { Workbook } from '../graph/build';
 
 /** Where the CMS commits (static/admin/config.yml). Keep the two in step. */
-const REPO = 'Revisual-Labs/open-future-archive';
+const REPO = 'Open-Future-Foundation/steering-ai';
 const BRANCH = 'main';
 const PATH = 'src/lib/data/workbook.json';
 

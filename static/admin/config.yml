@@ -4,7 +4,7 @@ app_title: Steering AI Observatory
 
 backend:
   name: github
-  repo: Revisual-Labs/open-future-archive
+  repo: Open-Future-Foundation/steering-ai
   branch: main
   # Editors sign in with a GitHub token; there is no OAuth client behind this site.
   auth_methods: [token]
