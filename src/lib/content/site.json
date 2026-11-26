@@ -37,19 +37,19 @@
 	"social": [
 		{
 			"network": "linkedin",
-			"link": "https://www.linkedin.com/"
+			"link": "https://www.linkedin.com/company/open-future-foundation/"
 		},
 		{
 			"network": "bluesky",
-			"link": "https://bsky.app/"
+			"link": "https://bsky.app/profile/openfuture.bsky.social"
 		},
 		{
 			"network": "mastodon",
-			"link": "https://mastodon.social/"
+			"link": "https://eupolicy.social/@openfuture"
 		},
 		{
 			"network": "rss",
-			"link": "https://example.com/rss.xml"
+			"link": "http://openfuture.eu/feed/"
 		}
 	],
 	"footer_note": "This is an [Open Future](https://openfuture.eu/) project.\n\nUnless otherwise indicated, all content is published under the [Creative Commons Attribution License](https://creativecommons.org/licenses/by/4.0/).\n\nWebsite by [Revisual Labs](https://revisual.co)."
