@@ -350,7 +350,7 @@
 
 			<Separator class="mt-5 bg-brand-line/50" data-part="foot" />
 
-			<!-- The methodology as written on the About page, edited there in the CMS. It opens over the map and the timeline alike. -->
+			<!-- The methodology, edited with the About page in the CMS and shown only here. It opens over the map and the timeline alike. -->
 			{#if methodology}
 				<Dialog.Root>
 					<Dialog.Trigger class="mt-5 {fold}" data-part="foot">

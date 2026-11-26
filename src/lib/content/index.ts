@@ -44,7 +44,7 @@ export type Page = {
 	title: string;
 	date?: string;
 	body: string;
-	/** How the data were put together: a section at the end of the About page, and the Explore rail's Methodology. */
+	/** How the data were put together. Edited with the About page, shown under Methodology on the Explore rail. */
 	methodology?: { heading: string; body: string };
 };
 

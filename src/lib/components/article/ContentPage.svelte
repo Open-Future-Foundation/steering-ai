@@ -10,8 +10,8 @@
 
 	/**
 	 * A plain page such as About us: title, an effective date when there is
-	 * one, sectioned text, and the methodology when there is one. The About
-	 * page shows its title on a banner across the top.
+	 * one, and sectioned text. The About page shows its title on a banner
+	 * across the top.
 	 */
 	let { page }: { page: Page } = $props();
 	const banner = $derived(page.slug === 'about');
@@ -36,16 +36,6 @@
 				/>
 			</div>
 			<div data-field="body"><Prose variant="page" markdown={page.body} class="mt-14" /></div>
-			{#if page.methodology}
-				<!-- The Explore page's rail shows the same text under Methodology. -->
-				<section id="methodology" data-field="methodology" class="scroll-mt-8">
-					<Prose
-						variant="page"
-						markdown={`## ${page.methodology.heading}\n\n${page.methodology.body}`}
-						class="mt-14"
-					/>
-				</section>
-			{/if}
 		</Column>
 	</article>
 </ArticleLayout>

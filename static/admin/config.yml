@@ -281,12 +281,12 @@ singletons:
         label: Methodology
         widget: object
         # Always there: an optional group gets a switch in the CMS, and switching it off removes the text from the site.
-        comment: How the network map and the timeline were made. Shown at the end of the About page, and under **Methodology** on the Explore page.
+        comment: How the network map and the timeline were made. Opens from **Methodology** in the left panel of the Explore page. It is not shown on the About page.
         fields:
           - name: heading
             label: Heading
             widget: string
-            hint: The section heading on the About page.
+            hint: The name of the row in the Explore panel, and the heading of the text it opens.
           - name: body
             label: Text
             widget: richtext
