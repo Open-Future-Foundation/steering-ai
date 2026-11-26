@@ -1,6 +1,6 @@
 {
-	"source": "EU_AI_Architecture_DB_2026-11-21_0237.xlsx",
-	"asOf": "2026-11-22",
+	"source": "EU_AI_Architecture_DB_2026-11-25.xlsx",
+	"asOf": "2026-11-26",
 	"columns": {
 		"entities": [
 			"id",
@@ -79,7 +79,7 @@
 			"notes": "Administration: the European AI Office \"shall be part of the administrative structure of the Directorate-General for Communication Networks, Content and Technology\" ([Commission Decision C/2024/1459](https://eur-lex.europa.eu/eli/C/2024/1459/oj/eng), Article 1).",
 			"legal_source": "Treaty on European Union, Article 17",
 			"source_url": "https://commission.europa.eu/index_en",
-			"last_updated": "2026-11-15"
+			"last_updated": "2026-11-25"
 		},
 		{
 			"id": "I003",
@@ -167,10 +167,10 @@
 			"date_established": "2017-10-19",
 			"date_enters_picture": "2017-10-19",
 			"short_description": "Conclusions of the European Council of 19 October 2017, in which EU leaders invited the Commission to put forward a European approach to artificial intelligence by early 2018. Six months later the Commission presented its first AI strategy, Artificial Intelligence for Europe.",
-			"notes": "Text: \"The European Council invites the Commission to put forward a European approach to artificial intelligence by early 2018\" ([European Council conclusions, paragraph 11](https://www.consilium.europa.eu/media/21620/19-euco-final-conclusions-en.pdf)).",
+			"notes": "Text: \"The European Council invites the Commission to put forward a European approach to artificial intelligence by early 2018\" ([European Council conclusions, paragraph 11](https://www.consilium.europa.eu/media/21620/19-euco-final-conclusions-en.pdf)).\n\nLater European Council conclusions on AI:\n– 28 June 2018: \"invites the Commission to work with Member States on a coordinated plan on Artificial Intelligence\" ([conclusions](https://data.consilium.europa.eu/doc/document/ST-9-2018-INIT/en/pdf)).\n– 1–2 October 2020: \"The EU needs to be a global leader in the development of secure, trustworthy and ethical Artificial Intelligence\" ([conclusions](https://data.consilium.europa.eu/doc/document/ST-13-2020-INIT/en/pdf)).\n– 29–30 June 2023: \"the European Union becoming a prime location for the development of artificial intelligence (AI)\"; calls on the co-legislators \"to promptly finalise work on the AI Act\" ([conclusions](https://data.consilium.europa.eu/doc/document/ST-7-2023-INIT/en/pdf)).\n– 23 October 2025: invites the Commission \"to remain ambitious regarding Europe’s sovereign digital transformation in its upcoming proposals, including on the EU cloud and AI development\" ([conclusions](https://data.consilium.europa.eu/doc/document/ST-18-2025-INIT/en/pdf)).\n– 19 March 2026: calls for \"an ambitious AI omnibus by July 2026\" ([conclusions](https://data.consilium.europa.eu/doc/document/ST-1-2026-INIT/en/pdf)).\n– 13 November 2026: informal meeting in Dublin, the leaders' first discussion dedicated to AI; no conclusions. The steering note asked how Europe can become \"a leading and sovereign player in strategic areas of the AI value chain (computing, cloud, models and chips), as well as in putting AI to work across the economy\" ([steering note](https://www.consilium.europa.eu/media/l0rd52eg/steering-note-on-ai.pdf)). Leaders return to AI on 5 February 2027 ([remarks by the President of the European Council](https://www.consilium.europa.eu/en/press/press-releases/2026/11/13/remarks-by-president-antonio-costa-at-the-press-conference-following-the-informal-meeting-of-heads-of-state-or-government-of-13-november-2026/)).",
 			"legal_source": "EUCO 14/17, paragraph 11",
 			"source_url": "https://www.consilium.europa.eu/media/21620/19-euco-final-conclusions-en.pdf",
-			"last_updated": "2026-11-20"
+			"last_updated": "2026-11-25"
 		},
 		{
 			"id": "L001",
@@ -973,10 +973,10 @@
 			"date_established": "2024-09",
 			"date_enters_picture": "2024-09",
 			"short_description": "Report by former European Central Bank president Mario Draghi on the future of European competitiveness, presented to the Commission in September 2024. It diagnosed a structural investment gap, estimating that the EU needs at least €750–800 billion a year of additional investment, and framed the Commission's 2025 competitiveness agenda, starting with the Competitiveness Compass.",
-			"notes": "Link to AI: \"With the world on the cusp of an AI revolution, Europe cannot afford to remain stuck in the ‘middle technologies and industries’ of the previous century\" ([Part A](https://commission.europa.eu/document/download/97e481fd-2dc3-412d-be4c-f152a8232961_en?filename=The%20future%20of%20European%20competitiveness%20_%20A%20competitiveness%20strategy%20for%20Europe.pdf), page 8).\n\nInvestment: \"a minimum annual additional investment of EUR 750 to 800 billion is needed, based on the latest Commission estimates, corresponding to 4.4-4.7% of EU GDP in 2023\" (Part A, page 65). The figure is recorded at the upper bound, €800 billion a year, as an estimated need, not EU money.\n\nFollow-up: the Competitiveness Compass (January 2025) builds on it.",
+			"notes": "Link to AI: \"With the world on the cusp of an AI revolution, Europe cannot afford to remain stuck in the ‘middle technologies and industries’ of the previous century\" ([Part A](https://commission.europa.eu/document/download/97e481fd-2dc3-412d-be4c-f152a8232961_en?filename=The%20future%20of%20European%20competitiveness%20_%20A%20competitiveness%20strategy%20for%20Europe.pdf), page 8).\n\nInvestment: \"a minimum annual additional investment of EUR 750 to 800 billion is needed, based on the latest Commission estimates, corresponding to 4.4-4.7% of EU GDP in 2023\" (Part A, page 65). The figure is recorded at the upper bound, €800 billion a year, as an estimated need, not EU money.\n\nFollow-up: the Competitiveness Compass (January 2025) builds on it ([COM(2025) 30](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025DC0030)). The Horizon Europe 2028–2034 proposal \"builds on three key external reports\", the first being \"Mario Draghi on EU competitiveness\" ([COM(2025) 543](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0543)).\n\nCited by:\n– 9 April 2025, AI Continent Action Plan: \"In line with the Draghi report, the Apply AI Strategy will target the key European industrial sectors where the EU has a strong leadership\" ([COM(2025) 165](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025DC0165), section 3.1).\n– 16 July 2025, European Competitiveness Fund proposal: the challenge \"has been underscored by several recent reports, including Draghi’s Report on the Future of European Competitiveness and the Letta’s Report “Much More Than a Market,” whose recommendations have informed the Competitiveness Compass\" ([COM(2025) 555](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0555)).\n– 3 June 2026, Communication on European Tech Sovereignty: \"The Draghi Report highlighted the epochal challenge ahead\" ([COM(2026) 503](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026DC0503)).\n– 3 June 2026, Cloud and AI Development Act proposal: \"As Mario Draghi’s report ‘The future of European competitiveness’ states, the EU must maintain a foothold in areas where technological sovereignty is required\" ([COM(2026) 502](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC0502)).\n– 3 June 2026, Chips Act 2.0 proposal: \"The September 2024 Draghi report would later spell out these concerns, calling for urgent industrial renewal\" ([COM(2026) 504](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC0504)).",
 			"legal_source": "Draghi report, European Commission",
 			"source_url": "https://commission.europa.eu/topics/competitiveness/draghi-report_en",
-			"last_updated": "2026-11-14"
+			"last_updated": "2026-11-25"
 		},
 		{
 			"id": "L027",
@@ -1264,7 +1264,7 @@
 			"notes": "Investment: “the investment needs for boosting the EU's semiconductor ecosystem are estimated at an additional EUR 120 billion. Expanding data centre capacity will require around EUR 200 billion, mostly from the private sector, by 2036, plus another EUR 100 billion for the full realisation of the Cloud and AI leadership initiatives, as well as the deployment of AI Factories and Gigafactories. Finally, for all measures under the open source strategy, an estimated EUR 2 billion will need to be mobilised by the public and private sectors over the next seven years” ([COM(2026) 503](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026DC0503)). These are estimated investment needs, mostly private, not EU money. The total (€422 billion) is recorded under the Technological Sovereignty Package, the €120 billion under Chips Act 2.0, the €200 billion and €100 billion together (€300 billion) under the Cloud and AI Development Act, and the €2 billion for open source here.\n\nOpen source and AI: the Communication says \"The Commission will also leverage open source in critical sectors of the economy to reduce its dependencies on non-EU countries, especially in AI.\" It supports new solutions \"where strategic dependencies remain and where open source solutions can help to diversify the market, such as operating systems and AI algorithms\", and notes that \"The AI Act recognises free and open source models and sets proportionate transparency duties.\"\n\nNew body: long-term stewardship of open-source reference implementations, such as the European Digital Identity Wallet, is to move to the European Digital Public Infrastructure Foundation.",
 			"legal_source": "Communication on European Tech Sovereignty, accompanied by an EU Open Source Strategy, COM(2026) 503 final (3 June 2026)",
 			"source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026DC0503",
-			"last_updated": "2026-11-15"
+			"last_updated": "2026-11-25"
 		},
 		{
 			"id": "L048",
@@ -1359,26 +1359,27 @@
 			"date_proposed": "2025-07-16",
 			"date_enters_picture": "2025-07-16",
 			"short_description": "Proposed single fund for the 2028–2034 Multiannual Financial Framework (COM(2025) 555, 16 July 2025), with a financial envelope of €234.3 billion (current prices) in four policy windows, including a digital leadership window of €51.5 billion. The proposal names artificial intelligence among the technologies it supports, and the AI Factories and AI Gigafactories, data spaces and testing and experimentation facilities among the digital infrastructures it would deploy. It would replace several current programmes, including the Digital Europe Programme, EU4Health, the European Defence Fund and the digital strand of the Connecting Europe Facility; Horizon Europe 2028–2034 would stay a separate programme closely tied to it. The European Parliament and the Council are still examining it.",
-			"notes": "Link to AI: it mentions artificial intelligence explicitly (for example \"Artificial Intelligence (AI) and AI-powered digital twins, robotics, semiconductors, autonomous or quantum technologies\") ([COM(2025) 555](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0555)). Its support for digital leadership covers \"Artificial Intelligence, (including AI Factories and Gigafactories), high performance computing, quantum technologies, semiconductors and photonics\", and advanced digital infrastructures such as \"AI Factories and Gigafactories, data and data spaces, testing and experimentation facilities\".\n\nFunding: verbatim: “The financial envelope for the implementation of the ECF for the period from 1 January 2028 to 31 December 2034 shall be EUR 234 300 000 000 in current prices.” Windows: clean transition and industrial decarbonisation €26.2 billion; health, biotech, agriculture and bioeconomy €20.4 billion; digital leadership €51.5 billion; resilience, security, defence, industry and space €125.2 billion.\n\nProcedure: ordinary legislative procedure [2025/0555(COD)](https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025%2F0555%28COD%29), still pending: European Parliament Committee on Industry, Research and Energy, draft report 20 April 2026, amendments tabled 18 May 2026, committee vote not yet held on 3 November 2026; would apply from 2028.\n\nRepeals: it would repeal, among others, [Regulation (EU) 2021/522](https://eur-lex.europa.eu/eli/reg/2021/522/oj) (EU4Health), [2021/694](https://eur-lex.europa.eu/eli/reg/2021/694/oj) (Digital Europe Programme) and [2021/697](https://eur-lex.europa.eu/eli/reg/2021/697/oj) (European Defence Fund).\n\nProgrammes it takes over: the memorandum says the fund \"includes activities currently carried out under 14 Union programmes\", among them the Connecting Europe Facility – Digital, whose regulation the [proposal for the Connecting Europe Facility 2028–2034](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0547) would repeal, and InvestEU, which would not be repealed: the fund \"will build on the experience with the InvestEU Programme\", with an \"ECF InvestEU Instrument\".\n\nAsset Management Mechanism: the Communication [COM(2026) 503](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026DC0503) names the fund as the “instrument of election” to finance the proposed Asset Management Mechanism.",
+			"notes": "Link to AI: it mentions artificial intelligence explicitly (for example \"Artificial Intelligence (AI) and AI-powered digital twins, robotics, semiconductors, autonomous or quantum technologies\") ([COM(2025) 555](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0555)). Its support for digital leadership covers \"Artificial Intelligence, (including AI Factories and Gigafactories), high performance computing, quantum technologies, semiconductors and photonics\", and advanced digital infrastructures such as \"AI Factories and Gigafactories, data and data spaces, testing and experimentation facilities\".\n\nFunding: verbatim: “The financial envelope for the implementation of the ECF for the period from 1 January 2028 to 31 December 2034 shall be EUR 234 300 000 000 in current prices.” Windows: clean transition and industrial decarbonisation €26.2 billion; health, biotech, agriculture and bioeconomy €20.4 billion; digital leadership €51.5 billion; resilience, security, defence, industry and space €125.2 billion.\n\nProcedure: ordinary legislative procedure [2025/0555(COD)](https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025%2F0555%28COD%29), still pending: European Parliament Committee on Industry, Research and Energy, draft report 20 April 2026, amendments tabled 18 May 2026, committee vote not yet held on 3 November 2026; would apply from 2028.\n\nRepeals: it would repeal, among others, [Regulation (EU) 2021/522](https://eur-lex.europa.eu/eli/reg/2021/522/oj) (EU4Health), [2021/694](https://eur-lex.europa.eu/eli/reg/2021/694/oj) (Digital Europe Programme) and [2021/697](https://eur-lex.europa.eu/eli/reg/2021/697/oj) (European Defence Fund).\n\nProgrammes it takes over: the memorandum says the fund \"includes activities currently carried out under 14 Union programmes\", among them the Connecting Europe Facility – Digital, whose regulation the [proposal for the Connecting Europe Facility 2028–2034](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0547) would repeal, and InvestEU, which would not be repealed: the fund \"will build on the experience with the InvestEU Programme\", with an \"ECF InvestEU Instrument\".\n\nSovereign Tech Equity Fund: the Communication [COM(2026) 503](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026DC0503) names the fund as the “instrument of election” to finance a proposed asset management mechanism; the Quantum Act proposal would set up the Sovereign Tech Equity Fund under the rules of the “ECF InvestEU Instrument” ([COM(2026) 965](https://digital-strategy.ec.europa.eu/en/library/proposal-quantum-act?final), Article 23).",
 			"legal_source": "Proposal COM(2025) 555 (European Competitiveness Fund Regulation)",
 			"source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0555",
 			"featured": "yes",
-			"last_updated": "2026-11-20"
+			"last_updated": "2026-11-25"
 		},
 		{
 			"id": "C015",
-			"name": "Asset Management Mechanism",
-			"aliases": "AMM (feasibility reflection)",
+			"name": "Sovereign Tech Equity Fund",
+			"aliases": "STEF / Asset Management Mechanism / COM(2026) 965",
 			"category": "Capital & Programmes",
 			"type": "Investment fund or fund-of-funds",
 			"status": "proposed",
 			"ai_specific": "Partly",
+			"date_proposed": "2026-11-25",
 			"date_enters_picture": "2026-06-03",
-			"short_description": "A mechanism the Commission is considering to manage a portfolio of equity investments in advanced technologies and infrastructure in critical sectors \"such as AI, semiconductors, quantum, robotics, biotech, as well as clean energy technologies\" plus \"potentially defence tech\" ([COM(2026) 503](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026DC0503)). The Communication on European Tech Sovereignty raises it as a question of feasibility, not a firm proposal: it would invest alongside private investors on market terms, and could be financed above all through the European Competitiveness Fund from 2028. The Commission intends to consult Member States and the European Investment Bank Group and then present its findings, possibly with a legal proposal.",
-			"notes": "Link to AI: critical sectors \"such as AI, semiconductors, quantum, robotics, biotech, as well as clean energy technologies\" ([COM(2026) 503](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026DC0503)).\n\nText: verbatim (COM(2026) 503): “The focus of this reflection would be the feasibility to set up an asset management mechanism to manage a portfolio of equity investments in advanced technologies and infrastructure in critical sectors… The main advantage of this mechanism would be to create a much-needed equity ‘co-investment anchor’ crowding in large amounts of private investments… In the next MFF, the instrument of election to finance such mechanism could be the ECF, but other programmes such as the NRPPs could also contribute.”\n\nStatus: explicitly a feasibility question, not a firm proposal; no fixed figure. Could act as an implementing partner for the InvestEU instrument of the European Competitiveness Fund.\n\nNext steps: \"The Commission intends to consult Member States, the EIB Group, as well as other key stakeholders on how to set up such new mechanism. Following the consultation phase, the Commission will present its findings, which might be accompanied by a legal proposal\" (COM(2026) 503). No consultation or findings had been published by 3 November 2026.",
-			"legal_source": "Communication COM(2026) 503 (European Tech Sovereignty)",
-			"source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026DC0503",
-			"last_updated": "2026-11-15"
+			"short_description": "A proposed EU equity fund for technologies \"essential for the Union’s technological sovereignty and economic security\", including quantum and the technologies covered by Chips Act 2.0 and the Cloud and AI Development Act. In June 2026 the Communication on European Tech Sovereignty raised, as a question of feasibility, an asset management mechanism with the same features: equity investments in critical sectors \"such as AI, semiconductors, quantum\", alongside private investors, financed above all through the European Competitiveness Fund. On 25 November 2026 the Commission's Quantum Act proposal gave such a fund a legal basis: the Union \"may establish\" it and take part as a shareholder with Member States and other public or private investors, under the rules of the InvestEU part of the European Competitiveness Fund from 2028. It is meant for companies larger than scale-ups and for large investments in tech infrastructure, alongside the European Innovation Council and the Scaleup Europe Fund. The proposal sets no amount; Executive Vice-President Virkkunen gave a target of €50 billion ([Agence France-Presse via RTÉ](https://www.rte.ie/news/business/2026/1125/1600600-eus-50-billion-investment-in-ai/)).",
+			"notes": "Text: \"The Union may establish and implement an equity investment vehicle for the financial support of technologies referred to in Article 1(1), point (b) (the ‘vehicle’). … The Union may participate in the vehicle as a shareholder together with the Member States and other public or private investors. The vehicle may be established in line with the requirements to be an implementing partner of the ECF InvestEU Instrument\" ([proposal COM(2026) 965](https://digital-strategy.ec.europa.eu/en/library/proposal-quantum-act?final), Article 23(1)).\n\nLink to AI: the fund is to support \"quantum technologies and the full-stack technologies that are essential for the Union’s technological sovereignty and economic security, including those technologies under the scope of [Chips Act 2.0] and of [the Cloud and AI Development Act]\" (Article 1(1)(b)). The Commission's questions and answers name \"AI, cybersecurity, biotech, chips\" ([questions and answers](https://digital-strategy.ec.europa.eu/en/faqs/quantum-act-explained)).\n\nInvestment: \"We want to build a fund and our target scale is now €50 billion\" (Executive Vice-President Virkkunen, press conference in Strasbourg, 25 November 2026, [Agence France-Presse via RTÉ](https://www.rte.ie/news/business/2026/1125/1600600-eus-50-billion-investment-in-ai/)). The proposal sets no amount and \"does not create an automatic entitlement to Union funding\" (explanatory memorandum, section 4).\n\nCompared with other EU funds: it \"should complement existing financial instruments such as the European Innovation Council Fund and the Scaleup Europe Fund, primarily for companies larger than scale-ups and by investing in large-scale tickets in tech infrastructure\" (explanatory memorandum).\n\nTimeline:\n– 3 June 2026: the Communication on European Tech Sovereignty raises \"the feasibility to set up an asset management mechanism to manage a portfolio of equity investments in advanced technologies and infrastructure in critical sectors\", \"such as AI, semiconductors, quantum, robotics, biotech, as well as clean energy technologies\" and \"potentially defence tech\"; \"the instrument of election to finance such mechanism could be the ECF\" ([COM(2026) 503](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026DC0503)).\n– 25 November 2026: the Quantum Act proposal gives the fund a legal basis (Article 23); the Commission will work \"with the European Investment Bank Group, the Member States and other key stakeholders to swiftly establish\" it ([press release IP/26/2567](https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2567)). The questions and answers give the aim of making it operational by the start of the next Multiannual Financial Framework (2028).\n\nOpen question: whether the fund is the June 2026 asset management mechanism under a new name; the proposal does not use that name.",
+			"legal_source": "Proposal COM(2026) 965 (Quantum Act), Article 23",
+			"source_url": "https://digital-strategy.ec.europa.eu/en/library/proposal-quantum-act?final",
+			"last_updated": "2026-11-25"
 		},
 		{
 			"id": "C023",
@@ -2809,6 +2810,17 @@
 			"source_reference": "ABP press release, 24 September 2026",
 			"source_url": "https://www.abp.nl/english/press-releases/2026/september/abp-invests-euro-250-million-in-scaleup-europe-fund",
 			"notes": "Verbatim (ABP, 24 September 2026): \"Pension fund ABP is investing €250 million in the Scaleup Europe Fund\". Part of the fund's money; shown on the ABP line."
+		},
+		{
+			"id": "BF129",
+			"entity_id": "C015",
+			"entity_name": "Sovereign Tech Equity Fund",
+			"amount_eur": "50000000000",
+			"price_base": "current",
+			"type": "announced",
+			"source_reference": "Executive Vice-President Virkkunen, press conference, Strasbourg, 25 November 2026 (Agence France-Presse via RTÉ)",
+			"source_url": "https://www.rte.ie/news/business/2026/1125/1600600-eus-50-billion-investment-in-ai/",
+			"notes": "Verbatim (Agence France-Presse via RTÉ): \"We want to build a fund and our target scale is now €50 billion.\" Target size; how much would be EU money is not stated."
 		}
 	],
 	"relationships": [
@@ -4259,10 +4271,10 @@
 			"source_entity_id": "L050",
 			"source_name": "Tech Sovereignty Communication",
 			"target_entity_id": "C015",
-			"target_name": "Asset Management Mechanism",
+			"target_name": "Sovereign Tech Equity Fund",
 			"edge_type": "references",
 			"starts_year": "2026",
-			"notes": "COM(2026) 503 raises the Asset Management Mechanism as a feasibility reflection to boost European equity capacity at scale.",
+			"notes": "COM(2026) 503 raises an asset management mechanism as a feasibility reflection to boost European equity capacity at scale.",
 			"source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026DC0503"
 		},
 		{
@@ -5984,6 +5996,17 @@
 			"starts_year": "2000",
 			"notes": "The European Investment Bank has been the European Investment Fund's majority shareholder since 2000: \"the EIB will become the majority shareholder, with a stake of over 50%\" ([EIB press release, 20 June 2000](https://www.eib.org/en/press/all/2000-057-eif-to-become-the-specialist-risk-capital-arm)). \"As at 31 December 2023, the EIB held 59.8% (4,406) of the issued shares\"; the EU, represented by the Commission, held 29.7% and 38 financial institutions 10.5% ([EIF Annual Report 2023](https://engage.eif.org/eif-annual-report-2023/about-the-eif)). Together they form the European Investment Bank Group.",
 			"source_url": "https://engage.eif.org/eif-annual-report-2023/about-the-eif"
+		},
+		{
+			"id": "R417",
+			"source_entity_id": "I002",
+			"source_name": "European Commission",
+			"target_entity_id": "C015",
+			"target_name": "Sovereign Tech Equity Fund",
+			"edge_type": "proposes",
+			"starts_year": "2026",
+			"notes": "COM(2026) 965 final, 25 November 2026 (2026/0365(COD)), Article 23 of the Quantum Act proposal.",
+			"source_url": "https://digital-strategy.ec.europa.eu/en/library/proposal-quantum-act?final"
 		}
 	]
 }
