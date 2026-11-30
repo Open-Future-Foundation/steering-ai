@@ -43,27 +43,17 @@ jobs:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
           DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
-          # The site's earlier home, kept up to date until its address moves.
-          # Deleting these two secrets ends it.
-          PREVIOUS_USER: ${{ secrets.DEPLOY_PREVIOUS_USER }}
-          PREVIOUS_PATH: ${{ secrets.DEPLOY_PREVIOUS_PATH }}
         run: |
           # A build with no home page is a broken build: don't clear the site for it.
           test -s build/index.html
 
-          # --delete clears whatever the build no longer has, so each folder
+          # --delete clears whatever the build no longer has, so the folder
           # must be this site's own, given in full: a missing or mistyped
           # secret stops here instead of clearing somewhere else.
           case "$DEPLOY_PATH" in
             *..*) echo "DEPLOY_PATH must not contain '..'"; exit 1 ;;
             /*/steering-ai.openfuture.eu/DEFAULT) ;;
             *) echo "DEPLOY_PATH must be the full path of the site's own folder"; exit 1 ;;
-          esac
-          case "$PREVIOUS_PATH" in
-            '') ;;
-            *..*) echo "DEPLOY_PREVIOUS_PATH must not contain '..'"; exit 1 ;;
-            /*/steering-ai) test -n "$PREVIOUS_USER" ;;
-            *) echo "DEPLOY_PREVIOUS_PATH must be the full path of the site's earlier folder"; exit 1 ;;
           esac
           test -n "$DEPLOY_HOST" && test -n "$DEPLOY_USER"
 
@@ -73,10 +63,6 @@ jobs:
           # The server's own keys. A server that answers with any other is refused.
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
 
-          copy() {
-            rsync -rltz --delete --exclude .DS_Store \
-              -e "ssh -l $1 -i $HOME/.ssh/deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
-              build/ "$DEPLOY_HOST:$2/"
-          }
-          copy "$DEPLOY_USER" "$DEPLOY_PATH"
-          if [ -n "$PREVIOUS_PATH" ]; then copy "$PREVIOUS_USER" "$PREVIOUS_PATH"; fi
+          rsync -rltz --delete --exclude .DS_Store \
+            -e "ssh -l $DEPLOY_USER -i $HOME/.ssh/deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
+            build/ "$DEPLOY_HOST:$DEPLOY_PATH/"
