@@ -56,7 +56,7 @@ jobs:
           # secret stops here instead of clearing somewhere else.
           case "$DEPLOY_PATH" in
             *..*) echo "DEPLOY_PATH must not contain '..'"; exit 1 ;;
-            /*/shared-digital.eu/DEFAULT) ;;
+            /*/steering-ai.openfuture.eu/DEFAULT) ;;
             *) echo "DEPLOY_PATH must be the full path of the site's own folder"; exit 1 ;;
           esac
           case "$PREVIOUS_PATH" in
