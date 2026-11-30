@@ -7,6 +7,14 @@ DirectorySlash Off
 
 RewriteEngine On
 
+# shared-digital.eu (with or without www) -> archive on openfuture.eu
+RewriteCond %{HTTP_HOST} ^(www\.)?shared-digital\.eu$ [NC]
+RewriteRule ^(.*)$ https://www.openfuture.eu/archive/shared-digital-europe/$1 [R=301,L]
+
+# any other hostname -> canonical Steering AI address
+RewriteCond %{HTTP_HOST} !^steering-ai\.openfuture\.eu$ [NC]
+RewriteRule ^(.*)$ https://steering-ai.openfuture.eu/$1 [R=301,L]
+
 # Always the secure address: signing in and saving need it.
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
