@@ -20,6 +20,24 @@
 		{
 			"type": "text",
 			"body": "This essay is still being written. Replace this text with the essay, block by block."
+		},
+		{
+			"type": "scrolly",
+			"visual": "gigafactory-funding",
+			"steps": [
+				{
+					"view": "announced",
+					"text": "The EU announced a fund of **€20 billion** for AI Gigafactories."
+				},
+				{
+					"view": "initial",
+					"text": "The initial deployment was only **€1 billion**."
+				},
+				{
+					"view": "expansion",
+					"text": "A further **€4 billion** is envisaged for a later phase."
+				}
+			]
 		}
 	],
 	"references": []

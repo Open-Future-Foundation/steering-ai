@@ -228,6 +228,34 @@ collections:
                 required: false
                 hint: One or two sentences under the title.
 
+          - name: scrolly
+            label: Scroll story
+            fields:
+              - name: visual
+                label: Visual
+                widget: select
+                options:
+                  - { label: Gigafactory funding, value: gigafactory-funding }
+              - name: steps
+                label: Steps
+                label_singular: step
+                widget: list
+                min: 1
+                collapsed: auto
+                summary: '{{text}}'
+                fields:
+                  - name: view
+                    label: What the visual shows
+                    widget: select
+                    options:
+                      - { label: €20bn announced, value: announced }
+                      - { label: €1bn initial funding, value: initial }
+                      - { label: €4bn more envisaged, value: expansion }
+                  - name: text
+                    label: Text
+                    widget: richtext
+                    hint: Shown beside the visual. Keep to one short paragraph.
+
       - name: references
         label: References
         label_singular: reference

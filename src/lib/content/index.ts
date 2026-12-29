@@ -6,6 +6,7 @@
  * `public_folder`); `imageUrl` turns that into the bundled asset.
  */
 import { marked } from 'marked';
+import { dev } from '$app/environment';
 import { resolve } from '$app/paths';
 import homeFile from './home.json';
 
@@ -15,8 +16,10 @@ export type Block =
 	| { type: 'quote'; text: string; attribution?: string }
 	| { type: 'figures'; items: Figure[] }
 	| { type: 'image'; image?: string; description?: string; caption?: string; size?: ImageSize }
-	| { type: 'chart'; image?: string; description?: string; title?: string; text?: string };
+	| { type: 'chart'; image?: string; description?: string; title?: string; text?: string }
+	| { type: 'scrolly'; visual?: string; steps: ScrollyStep[] };
 
+export type ScrollyStep = { view?: string; text: string };
 export type ImageSize = 'column' | 'wide' | 'small';
 export type Figure = { value: string; label: string; image?: string };
 export type Reference = { title: string; description?: string; link?: string; link_label?: string };
@@ -117,9 +120,10 @@ export const essay = (slug: string) => essays().find((e) => e.slug === slug);
 /**
  * Whether the essays are open to readers. Until the first one is ready they
  * are hidden: no Essays link in the menu, no essay pages built, and /essays
- * leads home. Set it to true to bring them all back.
+ * leads home. The dev server always shows them, so they can be worked on.
+ * Set it to true to bring them all back on the live site.
  */
-export const ESSAYS_LIVE = false;
+export const ESSAYS_LIVE = dev;
 
 /** The essays readers can see listed, newest first: on the homepage and at /essays. */
 export const publishedEssays = () => essays().filter((e) => e.published);
@@ -187,7 +191,12 @@ export function kicker(essay: Pick<Essay, 'number' | 'theme'>): string | undefin
 export function readingTime(essay: Essay): number {
 	const words = [
 		essay.intro,
-		...essay.blocks.map((b) => (b.type === 'text' ? b.body : b.type === 'quote' ? b.text : ''))
+		...essay.blocks.map((b) => {
+			if (b.type === 'text') return b.body;
+			if (b.type === 'quote') return b.text;
+			if (b.type === 'scrolly') return (b.steps ?? []).map((s) => s.text).join(' ');
+			return '';
+		})
 	]
 		.join(' ')
 		.split(/\s+/)
