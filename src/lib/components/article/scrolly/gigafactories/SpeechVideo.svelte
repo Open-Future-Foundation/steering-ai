@@ -1,30 +1,79 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
+	import { MediaQuery } from 'svelte/reactivity';
+	import PauseIcon from '@lucide/svelte/icons/pause';
 	import PlayIcon from '@lucide/svelte/icons/play';
-	import { imageUrl, renderInline } from '$lib/content';
+	import { imageUrl } from '$lib/content';
 	import { cn } from '$lib/utils.js';
 
 	/**
 	 * A speech in a hatched frame, with who is speaking at the top and what is
-	 * said at the foot. It plays without sound while its step is on screen.
-	 * Until a video is added in the CMS, a grey frame stands in for it.
+	 * said at the foot. It plays without sound while its step is on screen, so
+	 * its captions always show: they come from a WebVTT file and are drawn
+	 * here, as the browser's own cannot take the design's style. A click or tap
+	 * pauses it, and its controls show under the pointer, for the keyboard, and
+	 * while it is paused. For a reader who asks for less motion it waits to be
+	 * started.
 	 */
 	let {
 		video,
+		captions,
 		name,
 		caption,
-		subtitle,
 		active
-	}: { video?: string; name?: string; caption?: string; subtitle?: string; active: boolean } = $props();
+	}: { video?: string; captions?: string; name?: string; caption?: string; active: boolean } = $props();
 
 	const src = $derived(imageUrl(video));
+	const still = new MediaQuery('prefers-reduced-motion: reduce');
 	let player = $state<HTMLVideoElement>();
+	let paused = $state(true);
+	let time = $state(0);
+	let duration = $state(0);
+	/** Left for the reader to start: they paused it, or the browser would not start it on its own. */
+	let held = $state(false);
+
+	const play = () =>
+		player?.play().catch((error: DOMException) => {
+			// Scrolling away before it has started also ends up here, and is no refusal.
+			if (error.name === 'NotAllowedError') held = true;
+		});
 
 	$effect(() => {
-		if (!player) return;
-		// A browser that will not start it on its own leaves the first frame showing.
-		if (active) player.play().catch(() => {});
-		else player.pause();
+		if (!player || !src) return;
+		if (!active) player.pause();
+		else if (!still.current && !untrack(() => held)) play();
 	});
+
+	const toggle = () => {
+		held = !paused;
+		if (held) player?.pause();
+		else play();
+	};
+
+	const clock = (seconds: number) =>
+		`${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+
+	type Words = { text: string; bold: boolean };
+	let said = $state.raw<Words[]>([]);
+
+	/** Follows the captions file: hidden, it keeps time without the browser drawing it. */
+	const follow = (element: HTMLTrackElement) => {
+		const { track } = element;
+		const read = () => {
+			said = [...(track.activeCues ?? [])].flatMap((cue) =>
+				[...(cue as VTTCue).getCueAsHTML().childNodes].map((node) => ({
+					text: node.textContent ?? '',
+					bold: node.nodeName === 'B'
+				}))
+			);
+		};
+		track.mode = 'hidden';
+		track.addEventListener('cuechange', read);
+		return () => {
+			track.removeEventListener('cuechange', read);
+			said = [];
+		};
+	};
 </script>
 
 <div
@@ -34,17 +83,34 @@
 	)}
 >
 	<div class="frame">
-		<div class="relative aspect-speech w-full bg-brand-grey">
+		<div
+			class="picture @container relative aspect-speech w-full overflow-hidden bg-brand-grey"
+			data-open={paused && (held || still.current) ? '' : undefined}
+		>
 			{#if src}
-				<video bind:this={player} {src} class="size-full object-cover" muted loop playsinline preload="metadata"></video>
-			{:else}
-				<div class="flex size-full flex-col items-center justify-center gap-3 font-sans text-base text-muted-foreground">
-					<PlayIcon class="hidden size-10 sm:block" strokeWidth={1.5} aria-hidden="true" />
-					Video placeholder
-				</div>
+				<!-- Only the start of the file is fetched until it plays. -->
+				<video
+					bind:this={player}
+					bind:paused
+					bind:currentTime={time}
+					bind:duration
+					{src}
+					class="size-full object-cover"
+					muted
+					loop
+					playsinline
+					preload="metadata"
+					aria-label={name}
+				>
+					{#if captions}
+						{#key captions}
+							<track kind="captions" srclang="en" label="English" src={imageUrl(captions)} {@attach follow} />
+						{/key}
+					{/if}
+				</video>
 			{/if}
 
-			<div class="absolute top-0 left-0 flex max-w-full flex-col items-start">
+			<div class="pointer-events-none absolute top-0 left-0 flex max-w-full flex-col items-start">
 				{#if name}
 					<p class="bg-background px-2.5 py-1.5 font-display text-base font-bold text-brand-orange uppercase sm:py-2.5 sm:text-xl sm:leading-tight">
 						{name}
@@ -55,10 +121,42 @@
 				{/each}
 			</div>
 
-			{#if subtitle}
-				<p class="subtitle absolute inset-x-2 bottom-2 text-center font-display text-sm font-semibold sm:inset-x-10 sm:bottom-10 sm:text-xl">
-					<span class="bg-foreground box-decoration-clone px-2.5 py-1.5 text-background">{@html renderInline(subtitle)}</span>
+			{#if said.length}
+				<p
+					class="said pointer-events-none absolute bottom-[3.6%] left-1/2 w-max max-w-[calc(100%-1rem)] -translate-x-1/2 bg-scrolly-caption text-center font-sans font-semibold text-balance text-background"
+				>
+					{#each said as { text, bold }, i (i)}<span class={bold ? 'text-scrolly-spoken' : ''}>{text}</span>{/each}
 				</p>
+			{/if}
+
+			{#if src}
+				<!-- The whole picture is the button; the bar over it only shows what it does. -->
+				<button
+					type="button"
+					class="absolute inset-0 cursor-pointer outline-none focus-visible:ring-4 focus-visible:ring-brand-orange focus-visible:ring-inset"
+					aria-label={paused ? 'Play video' : 'Pause video'}
+					onclick={toggle}
+				></button>
+				<div
+					class="controls pointer-events-none absolute inset-x-0 bottom-0 flex h-10 items-center gap-3 bg-scrolly-caption px-3 text-background"
+				>
+					{#if paused}
+						<PlayIcon class="size-5 shrink-0 fill-current" aria-hidden="true" />
+					{:else}
+						<PauseIcon class="size-5 shrink-0 fill-current" aria-hidden="true" />
+					{/if}
+					<input
+						type="range"
+						class="pointer-events-auto h-full min-w-0 flex-1 cursor-pointer accent-brand-orange"
+						aria-label="Position in the video"
+						aria-valuetext="{clock(time)} of {clock(duration || 0)}"
+						min="0"
+						max={duration || 0}
+						step="0.5"
+						bind:value={time}
+					/>
+					<span class="shrink-0 font-sans text-xs tabular-nums">{clock(time)} / {clock(duration || 0)}</span>
+				</div>
 			{/if}
 		</div>
 	</div>
@@ -76,11 +174,43 @@
 			var(--color-foreground) 4.83px
 		);
 	}
-	.subtitle {
-		line-height: 1.9;
+	/* Sized with the video, and never too small to read on a phone. */
+	.said {
+		padding: 0.4em 0.55em;
+		font-size: max(0.8125rem, 2.05cqw);
+		line-height: 1.2;
 	}
-	.subtitle :global(strong) {
-		font-weight: inherit;
-		color: #ff9b82;
+	.controls {
+		opacity: 0;
+	}
+	.said,
+	.controls {
+		transition:
+			opacity 0.2s,
+			margin 0.2s;
+	}
+	/* The controls show, and the captions make room for them. */
+	.picture:is([data-open], :has(:focus-visible)) {
+		.controls {
+			opacity: 1;
+		}
+		.said {
+			margin-bottom: 2.5rem;
+		}
+	}
+	/* Not on a touch screen, where a tap would leave them showing. */
+	@media (hover: hover) {
+		.picture:hover .controls {
+			opacity: 1;
+		}
+		.picture:hover .said {
+			margin-bottom: 2.5rem;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.said,
+		.controls {
+			transition: none;
+		}
 	}
 </style>

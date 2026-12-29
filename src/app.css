@@ -30,8 +30,6 @@
 	--brand-orange: #ff582e;
 	/* A solid pale orange behind what is picked: the view switch's current view. */
 	--brand-peach: #ffbcab;
-	/* The scroll story's second colour, beside orange: as its drawings have it. */
-	--brand-blush: #ffc5b5;
 	--brand-blue: #4facf0;
 	--brand-grey: #ececec;
 	--brand-muted: #b9b9b9;
@@ -40,6 +38,10 @@
 	--brand-line-soft: #c3c5c7;
 	/* The homepage hero's quiet map: every entity a grey dot. */
 	--hero-dot: #a3a3a3;
+	/* The scroll stories, as their drawings have them: the pale windows' key, and a speech's captions: their box, and the words picked out in them. */
+	--scrolly-pale: #ffc5b5;
+	--scrolly-caption: rgb(15 23 42 / 0.92);
+	--scrolly-spoken: #ff9b82;
 	/* Network canvas: structure is a mid grey, near-black in focus. */
 	--graph-edge: #7d7d7d;
 	--graph-edge-strong: #222222;
@@ -148,13 +150,15 @@
 	}
 	--color-brand-orange: var(--brand-orange);
 	--color-brand-peach: var(--brand-peach);
-	--color-brand-blush: var(--brand-blush);
 	--color-brand-blue: var(--brand-blue);
 	--color-brand-grey: var(--brand-grey);
 	--color-brand-muted: var(--brand-muted);
 	--color-brand-line: var(--brand-line);
 	--color-brand-line-soft: var(--brand-line-soft);
 	--color-hero-dot: var(--hero-dot);
+	--color-scrolly-pale: var(--scrolly-pale);
+	--color-scrolly-caption: var(--scrolly-caption);
+	--color-scrolly-spoken: var(--scrolly-spoken);
 	/* A soft drop under the masthead's folded menu. The data pages have no shadows: hairlines part their panels. */
 	--shadow-bar: 0 4px 2px 0 rgb(0 0 0 / 0.1);
 	/* Hard, unblurred offsets: the editorial pages' only shadow. */

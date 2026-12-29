@@ -29,6 +29,6 @@
 		background: var(--color-brand-orange);
 	}
 	div :global(.key[data-key='2']) {
-		background: var(--color-brand-blush);
+		background: var(--color-scrolly-pale);
 	}
 </style>

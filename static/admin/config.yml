@@ -270,7 +270,13 @@ collections:
                         widget: file
                         accept: video/mp4,video/webm
                         required: false
-                        hint: An MP4 video under 10 MB. It plays without sound. Leave empty to show a placeholder.
+                        hint: An MP4 video, best under 3 MB and 720 pixels tall. It plays without sound. Leave empty to show a grey frame.
+                      - name: captions
+                        label: Captions file
+                        widget: file
+                        accept: .vtt,text/vtt
+                        required: false
+                        hint: What is being said, as a WebVTT (.vtt) file. Put <b> and </b> around words in the file to show them in orange.
                       - name: name
                         label: Who is speaking
                         widget: string
@@ -279,11 +285,6 @@ collections:
                         widget: text
                         required: false
                         hint: Shown under the name. Press Enter where a new line should start.
-                      - name: subtitle
-                        label: Subtitle
-                        widget: richtext
-                        required: false
-                        hint: What is being said, in white on black at the foot of the video. **Bold** words show in orange.
 
                   - name: funding
                     label: Text card with funding bar

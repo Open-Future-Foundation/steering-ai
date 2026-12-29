@@ -25,7 +25,7 @@ export type GigafactoriesStory = { steps?: GigafactoriesStep[]; rooms?: string[]
 export type GigafactoriesView = 'dots' | 'skyline' | 'windows' | 'rooms' | 'closed';
 export type GigafactoriesStep =
 	| { type: 'card'; view?: GigafactoriesView; text: string }
-	| { type: 'video'; video?: string; name?: string; caption?: string; subtitle?: string }
+	| { type: 'video'; video?: string; captions?: string; name?: string; caption?: string }
 	| ({ type: 'funding'; view?: GigafactoriesView; text: string } & Funding);
 /** Amounts in billions of euros; `secured` is the part of the public money already committed. */
 export type Funding = {

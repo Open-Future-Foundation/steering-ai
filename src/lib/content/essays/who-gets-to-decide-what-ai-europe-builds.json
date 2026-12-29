@@ -31,10 +31,10 @@
 				},
 				{
 					"type": "video",
-					"video": "",
+					"video": "/src/lib/assets/images/von-der-leyen-ai-action-summit-2025.mp4",
+					"captions": "/src/lib/assets/images/von-der-leyen-ai-action-summit-2025.vtt",
 					"name": "Ursula von der Leyen",
-					"caption": "President, European Union, speaking\nat the AI Action Summit in 2025.",
-					"subtitle": "And now we are also bringing AI Factories to the next level, with **AI Gigafactories.** Very large"
+					"caption": "President, European Union, speaking\nat the AI Action Summit in 2025."
 				},
 				{
 					"type": "card",
