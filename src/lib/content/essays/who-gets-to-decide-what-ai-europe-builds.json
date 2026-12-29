@@ -91,16 +91,16 @@
 					"text": "Industry has been asking the EU for fewer rules on AI, or for more time to comply with them. One example is the AI Liability Directive."
 				},
 				{
-					"view": "start",
-					"text": ""
+					"view": "first",
+					"text": "Placeholder: sets the scene for the industry pressure on the AI Liability Directive, and what led up to the first EU action."
 				},
 				{
-					"view": "first",
-					"text": ""
+					"view": "next",
+					"text": "This is not the only case where industry pressure was followed by EU action. A similar pattern was seen with the AI Act’s obligations."
 				},
 				{
 					"view": "second",
-					"text": "This is not the only case where industry pressure was followed by EU action. A similar pattern was seen with the AI Act’s obligations."
+					"text": "Placeholder: sets the scene for the industry pressure on the AI Act’s obligations, and what led up to the first EU action."
 				},
 				{
 					"view": "both",

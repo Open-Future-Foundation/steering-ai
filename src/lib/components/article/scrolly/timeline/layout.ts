@@ -24,23 +24,32 @@ export const dated = (timeline?: Timeline): TimelineEvent[] =>
 		.sort((a, b) => a.date.localeCompare(b.date));
 
 /**
- * In some steps time passes: a thick line runs along the timeline as the page
- * scrolls. This is how long that takes, in heights of the screen.
+ * Time passes in the steps that show a timeline large: a thick line runs along
+ * it as the page scrolls, without stopping, from its start to its last event.
+ * It gets to the first event while the step's card is on the screen. All of
+ * these are in heights of the screen.
  */
-const PASSING: Partial<Record<TimelineView, number>> = { start: 0.5, first: 1.4, second: 1.6 };
-/** Time waits for the step's card to scroll away, or without one for the timeline to be drawn. */
-const wait = (step?: TimelineStep) => (step?.text ? 0.9 : 0.15);
-/** Room to read the last event before the next step. */
-const REST = 0.35;
+const SETS_OFF = 0.1;
+const TO_FIRST = 0.4;
+const TO_LAST = 1.4;
+/** How long the last event stays before the timeline shrinks. */
+const REST = 1;
+/** When a step's card is about to leave the screen. The name of the timeline that comes next appears then. */
+export const LEAVING = 0.75;
+/** When the card has left it, which ends a step where no time passes. */
+const LEFT = 1.2;
 
-export const stepLength = (step: TimelineStep) => {
-	const passing = PASSING[step.view ?? 'dots'];
-	return passing ? wait(step) + passing + REST : 1.2;
+const timePasses = (step?: TimelineStep) => step?.view === 'first' || step?.view === 'second';
+
+export const stepLength = (step: TimelineStep) =>
+	timePasses(step) ? SETS_OFF + TO_FIRST + TO_LAST + REST : LEFT;
+
+/** How far the line has got: from 0 to 1 on the way to the first event, from 1 to 2 on the way to the last. */
+export const passed = (step: TimelineStep | undefined, scrolled: number) => {
+	if (!timePasses(step)) return 0;
+	const part = (from: number, length: number) => Math.min(1, Math.max(0, (scrolled - from) / length));
+	return part(SETS_OFF, TO_FIRST) + part(SETS_OFF + TO_FIRST, TO_LAST);
 };
-
-/** How much of a step's time has passed, from 0 to 1. */
-export const passed = (step: TimelineStep | undefined, scrolled: number) =>
-	Math.min(1, Math.max(0, (scrolled - wait(step)) / (PASSING[step?.view ?? 'dots'] ?? 1)));
 
 /** The months all the timelines share: from the first event to two months after the last. */
 export function span(timelines: Timeline[]) {
@@ -50,9 +59,13 @@ export function span(timelines: Timeline[]) {
 	return { count, index: (event: TimelineEvent) => monthOf(event.date) - first };
 }
 
-/** A timeline is large, with its events told, or small, with only their circles. The second waits off the screen. */
+/** A timeline is large, with its events told, or small, with only their circles. */
 export const isLarge = (timeline: number, view: TimelineView) =>
-	timeline === 0 ? view !== 'second' && view !== 'both' : view !== 'both';
+	view !== 'both' && (timeline > 0 || (view !== 'next' && view !== 'second'));
+
+/** The second timeline's line appears a step after its name. */
+export const isDrawn = (timeline: number, view: TimelineView) =>
+	timeline === 0 ? view !== 'dots' : view === 'second' || view === 'both';
 
 type Layout = {
 	/** Whether the timelines run down the screen. */
@@ -94,8 +107,8 @@ export function layout(width: number, height: number, count: number): Layout {
 			circle: { large: compact ? 56 : 80, small: compact ? 24 : 32 },
 			across: (timeline: number, view: TimelineView) => {
 				if (view === 'both') return w * (timeline === 0 ? 0.3 : 0.7);
-				if (timeline === 0) return view === 'second' ? small : w / 2;
-				return view === 'second' ? w * 0.56 : w + 340;
+				if (timeline === 0) return isLarge(0, view) ? w / 2 : small;
+				return w * 0.56;
 			},
 			stem: () => reach - 4,
 			/** Late events have less room under them, so their text moves up beside the line. */
@@ -128,8 +141,8 @@ export function layout(width: number, height: number, count: number): Layout {
 		circle: { large: 160 * v * Math.min(1, Math.max(0.6, s)), small: 60 * v * Math.min(1, Math.max(0.6, s)) },
 		across: (timeline: number, view: TimelineView) => {
 			if (view === 'both') return middle + (timeline === 0 ? -70 : 70) * v;
-			if (timeline === 0) return view === 'second' ? middle - 221 * v : middle;
-			return view === 'second' ? middle + 70 * v : h + 300;
+			if (timeline === 0) return isLarge(0, view) ? middle : middle - 221 * v;
+			return middle + 70 * v;
 		},
 		stem: (timeline: number, before: boolean) => (before || timeline === 0 ? 211 : 108) * v,
 		/** Beside its stem, or under it on the second timeline, and never past the edge of the page. */

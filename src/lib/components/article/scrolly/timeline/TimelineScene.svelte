@@ -6,24 +6,28 @@
 	import { formatMonth } from '$lib/content';
 	import { cn } from '$lib/utils.js';
 	import Dots from '../Dots.svelte';
-	import { dated, isLarge, layout, span } from './layout';
+	import { dated, isDrawn, isLarge, layout, span } from './layout';
 
 	/**
-	 * Two timelines, drawn from their events. A thick line runs along them as
-	 * time passes, and each event appears when it gets there. Changing `view`
-	 * moves the timelines: the first is large, then makes room for the second,
-	 * and at the end both stand small under each other. What industry asked
+	 * Two timelines, drawn from their events. The name of each comes first,
+	 * then its line. A thick line runs along that to its last event as time
+	 * passes, and each event appears when it gets there. Changing `view` moves
+	 * the timelines: the first is large, then makes room for the second, and
+	 * at the end both stand small under each other. What industry asked
 	 * for is above a line and grey, what the EU did below it and orange.
 	 */
 	let {
 		view,
 		progress,
+		leaving,
 		timelines = [],
 		legend
 	}: Omit<TimelineStory, 'steps'> & {
 		view: TimelineView;
-		/** How much of the time this view covers has passed, from 0 to 1. */
+		/** How far the thick line has got: 1 at the first event, 2 at the last. */
 		progress: number;
+		/** Whether the step's card is about to leave the screen. */
+		leaving: boolean;
 	} = $props();
 
 	let width = $state(0);
@@ -37,16 +41,11 @@
 	/** The month each timeline has got to, in months from the first one's. Lines start a little before it. */
 	const target = (timeline: number) => {
 		const start = (place.start - place.at(0)) / (place.at(1) - place.at(0)) || -1;
-		const end = months.count - 1;
-		const between = (from: number, to: number) => from + (to - from) * progress;
-		if (view === 'both') return end;
-		if (timeline > 0) return view === 'second' ? between(start, end) : start;
-		if (view === 'dots') return start;
-		if (view === 'second') return end;
-		/** The view with the first event ends just after it. */
-		const events = dated(pair[0]);
-		const pause = events.length > 1 ? months.index(events[0]) + 0.5 : end;
-		return view === 'start' ? between(start, pause) : between(pause, end);
+		const events = dated(pair[timeline]).map(months.index);
+		if (!events.length || !isDrawn(timeline, view)) return start;
+		const [first, last] = [events[0], events[events.length - 1]];
+		const got = view === (timeline === 0 ? 'first' : 'second') ? progress : 2;
+		return got <= 1 ? start + (first - start) * got : first + (last - first) * (got - 1);
 	};
 	const still = new MediaQuery('prefers-reduced-motion: reduce');
 	/** Follows the scrolling smoothly, as a mouse wheel moves the page in jumps. */
@@ -55,8 +54,18 @@
 	const covered = (timeline: number) =>
 		Math.min(1, Math.max(0, (place.at(now[timeline].current) - place.start) / (place.end - place.start)));
 
+	const named = (timeline: number) =>
+		isDrawn(timeline, view) || (leaving && view === (timeline === 0 ? 'dots' : 'next'));
+
 	/** Left and top of a point, whichever way the timelines run. */
 	const point = (along: number, across: number) => (place.down ? [across, along] : [along, across]);
+
+	/** Shows the line as far as time has got, and nothing before it starts. */
+	const passedClip = (timeline: number) => {
+		const part = covered(timeline);
+		const rest = part ? `${(1 - part) * 100}%` : 'calc(100% + 10px)';
+		return place.down ? `inset(-10px -10px ${rest} -10px)` : `inset(-10px ${rest} -10px -10px)`;
+	};
 
 	/** The line and its months, from where the line starts. */
 	const line = $derived.by(() => {
@@ -71,11 +80,11 @@
 </script>
 
 <div class="absolute inset-0" bind:clientWidth={width} bind:clientHeight={height}>
-	<Dots faint={standing} />
+	<Dots faint={named(0)} />
 
 	{#each pair as timeline, t (t)}
 		{@const large = isLarge(t, view)}
-		{@const drawn = t > 0 || standing}
+		{@const drawn = isDrawn(t, view)}
 		{@const across = place.across(t, view)}
 		<div
 			class="timeline"
@@ -84,9 +93,9 @@
 		>
 			<p
 				class={cn(
-					'label absolute font-sans leading-tight',
+					'label absolute font-sans leading-tight font-bold',
 					place.down ? 'flex w-24 items-end justify-center text-center text-sm' : 'text-right text-base',
-					!drawn && 'opacity-0'
+					!named(t) && 'opacity-0'
 				)}
 				style:left="{place.down ? Math.max(8 - across, -48) : 0}px"
 				style:top={place.down ? `${place.start - 48}px` : '0'}
@@ -96,22 +105,26 @@
 				<span class={place.down ? undefined : 'ml-auto block max-w-35'}>{timeline.label}</span>
 			</p>
 
-			<svg
-				class={cn('line', place.down && 'down', !drawn && 'undrawn')}
-				style:left="{point(place.start, 0)[0]}px"
-				style:top="{point(place.start, 0)[1]}px"
-				width={place.down ? 1 : place.end - place.start}
-				height={place.down ? place.end - place.start : 1}
-				aria-hidden="true"
-			>
-				<path d={line} stroke="currentColor" stroke-width="2" />
-			</svg>
+			<!-- Drawn twice: the time ahead is fainter, and the time that has passed is over it. -->
+			{#each ['ahead', 'passed'] as part (part)}
+				<svg
+					class={cn('line', part, place.down && 'down', !drawn && 'undrawn')}
+					style:left="{point(place.start, 0)[0]}px"
+					style:top="{point(place.start, 0)[1]}px"
+					style:clip-path={part === 'passed' ? passedClip(t) : undefined}
+					width={place.down ? 1 : place.end - place.start}
+					height={place.down ? place.end - place.start : 1}
+					aria-hidden="true"
+				>
+					<path d={line} stroke="currentColor" stroke-width="2" />
+				</svg>
+			{/each}
 			<div
 				class={cn('time', place.down && 'down', !large && 'thin')}
 				style:left="{point(place.start, 0)[0]}px"
 				style:top="{point(place.start, 0)[1]}px"
-				style:width={place.down ? '6px' : `${place.end - place.start}px`}
-				style:height={place.down ? `${place.end - place.start}px` : '6px'}
+				style:width={place.down ? '4px' : `${place.end - place.start}px`}
+				style:height={place.down ? `${place.end - place.start}px` : '4px'}
 			>
 				<div style:scale={place.down ? `1 ${covered(t)}` : `${covered(t)} 1`}></div>
 			</div>
@@ -120,7 +133,7 @@
 				{#each dated(timeline) as event, i (i)}
 					{@const month = months.index(event)}
 					{@const before = event.by === 'industry'}
-					{@const reached = now[t].current >= month}
+					{@const reached = now[t].current >= month - 0.001}
 					{@const told = large && reached}
 					{@const [left, top] = point(place.at(month), 0)}
 					{@const text = place.text(t, month, before)}
@@ -205,14 +218,21 @@
 	.label:not(.flex) {
 		translate: 0 -50%;
 	}
-	/* The clip leaves room for the months' marks on all sides. */
+	/* The clip leaves room for the months' marks on all sides. A line waits a moment for its name. */
 	.line {
 		overflow: visible;
 		clip-path: inset(-10px);
-		transition: clip-path 0.8s var(--ease-out);
+		transition: clip-path 0.8s var(--ease-out) 0.3s;
+	}
+	.ahead {
+		opacity: 0.5;
+	}
+	.passed {
+		transition: none;
 	}
 	.undrawn {
 		clip-path: inset(-10px 100% -10px -10px);
+		transition-delay: 0s;
 	}
 	.down {
 		clip-path: inset(-10px);
@@ -230,14 +250,14 @@
 			transform-origin: 0 0;
 		}
 		&.thin {
-			scale: 1 0.34;
+			scale: 1 0.5;
 		}
 		&.down {
 			clip-path: none;
 			translate: -50% 0;
 		}
 		&.down.thin {
-			scale: 0.34 1;
+			scale: 0.5 1;
 		}
 	}
 	.stem {

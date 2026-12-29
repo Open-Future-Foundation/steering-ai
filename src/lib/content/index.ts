@@ -40,8 +40,8 @@ export type TimelineStory = {
 	timelines?: Timeline[];
 	legend?: { title?: string; industry?: string; eu?: string };
 };
-/** The background alone; the first timeline up to its first event, then to its end; the second with the first small above it; both small. */
-export type TimelineView = 'dots' | 'start' | 'first' | 'second' | 'both';
+/** The background alone; the first timeline; that one small, to make room; the second under it; both small. */
+export type TimelineView = 'dots' | 'first' | 'next' | 'second' | 'both';
 /** A step without text shows no card, only the timelines. */
 export type TimelineStep = { view?: TimelineView; text?: string };
 export type Timeline = { label?: string; events?: TimelineEvent[] };

@@ -368,9 +368,9 @@ collections:
                     widget: select
                     default: dots
                     options:
-                      - { label: Dotted background, value: dots }
-                      - { label: First timeline up to its first event, value: start }
-                      - { label: First timeline to its end, value: first }
+                      - { label: "Dotted background, then the first timeline's name", value: dots }
+                      - { label: First timeline, value: first }
+                      - { label: "First timeline small, then the second one's name", value: next }
                       - { label: Second timeline with the first one small, value: second }
                       - { label: Both timelines small, value: both }
                   - name: text

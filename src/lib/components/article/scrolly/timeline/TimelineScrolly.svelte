@@ -3,7 +3,7 @@
 	import Scrolly from '../Scrolly.svelte';
 	import StepCard from '../StepCard.svelte';
 	import TimelineScene from './TimelineScene.svelte';
-	import { passed, stepLength } from './layout';
+	import { LEAVING, passed, stepLength } from './layout';
 
 	/**
 	 * The timeline scroll story: what industry asked of the EU, and what the
@@ -16,7 +16,13 @@
 {#if steps.length}
 	<Scrolly {steps} field="{field}.steps" length={stepLength}>
 		{#snippet scene(active, scrolled)}
-			<TimelineScene view={steps[active]?.view || 'dots'} progress={passed(steps[active], scrolled)} {timelines} {legend} />
+			<TimelineScene
+				view={steps[active]?.view || 'dots'}
+				progress={passed(steps[active], scrolled)}
+				leaving={scrolled >= LEAVING}
+				{timelines}
+				{legend}
+			/>
 		{/snippet}
 		{#snippet step(step)}
 			{#if step.text}<StepCard text={step.text} />{/if}
