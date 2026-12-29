@@ -270,7 +270,7 @@ collections:
                         widget: file
                         accept: video/mp4,video/webm
                         required: false
-                        hint: An MP4 video, best under 3 MB and 720 pixels tall. It plays without sound. Leave empty to show a grey frame.
+                        hint: An MP4 video, best under 4 MB and 720 pixels tall. It starts muted, with a button for the sound. Leave empty to show a grey frame.
                       - name: captions
                         label: Captions file
                         widget: file

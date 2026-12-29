@@ -1,19 +1,22 @@
 <script lang="ts">
-	import { untrack } from 'svelte';
+	import { tick, untrack } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
 	import PauseIcon from '@lucide/svelte/icons/pause';
 	import PlayIcon from '@lucide/svelte/icons/play';
+	import SoundIcon from '@lucide/svelte/icons/volume-2';
+	import MutedIcon from '@lucide/svelte/icons/volume-x';
 	import { imageUrl } from '$lib/content';
 	import { cn } from '$lib/utils.js';
 
 	/**
 	 * A speech in a hatched frame, with who is speaking at the top and what is
-	 * said at the foot. It plays without sound while its step is on screen, so
-	 * its captions always show: they come from a WebVTT file and are drawn
+	 * said at the foot. It plays while its step is on screen, muted until the
+	 * reader turns the sound on, as browsers start no video that can be heard.
+	 * So its captions always show: they come from a WebVTT file and are drawn
 	 * here, as the browser's own cannot take the design's style. A click or tap
-	 * pauses it, and its controls show under the pointer, for the keyboard, and
-	 * while it is paused. For a reader who asks for less motion it waits to be
-	 * started.
+	 * pauses it. Its controls show for a moment as it arrives, to tell that the
+	 * sound is off, then under the pointer, for the keyboard, and while it is
+	 * paused. For a reader who asks for less motion it waits to be started.
 	 */
 	let {
 		video,
@@ -31,12 +34,36 @@
 	let duration = $state(0);
 	/** Left for the reader to start: they paused it, or the browser would not start it on its own. */
 	let held = $state(false);
+	let muted = $state(true);
+	/** The first seconds on screen, when the controls show by themselves. */
+	let arriving = $state(false);
 
-	const play = () =>
-		player?.play().catch((error: DOMException) => {
+	$effect(() => {
+		if (!active || !untrack(() => muted)) return;
+		arriving = true;
+		const timer = setTimeout(() => (arriving = false), 5000);
+		return () => {
+			clearTimeout(timer);
+			arriving = false;
+		};
+	});
+
+	const play = async (): Promise<void> => {
+		try {
+			await player?.play();
+		} catch (error) {
 			// Scrolling away before it has started also ends up here, and is no refusal.
-			if (error.name === 'NotAllowedError') held = true;
-		});
+			if ((error as DOMException).name !== 'NotAllowedError') return;
+			if (muted) {
+				held = true;
+				return;
+			}
+			// Some browsers start it again only without its sound.
+			muted = true;
+			await tick();
+			if (active) await play();
+		}
+	};
 
 	$effect(() => {
 		if (!player || !src) return;
@@ -48,6 +75,12 @@
 		held = !paused;
 		if (held) player?.pause();
 		else play();
+	};
+
+	/** Asking for the sound is asking to hear it, so it also starts a video that waits. */
+	const toggleSound = () => {
+		muted = !muted;
+		if (!muted && paused) toggle();
 	};
 
 	const clock = (seconds: number) =>
@@ -85,18 +118,24 @@
 	<div class="frame">
 		<div
 			class="picture @container relative aspect-speech w-full overflow-hidden bg-brand-grey"
-			data-open={paused && (held || still.current) ? '' : undefined}
+			data-open={arriving || (paused && (held || still.current)) ? '' : undefined}
 		>
 			{#if src}
-				<!-- Only the start of the file is fetched until it plays. -->
+				<!--
+					Only the start of the file is fetched until it plays. `muted` is bound, not
+					passed: passed, a change to it also writes `src` again, whose address the
+					built page spells differently, and the video starts over. The check for
+					captions does not see into the `if` below.
+				-->
+				<!-- svelte-ignore a11y_media_has_caption -->
 				<video
 					bind:this={player}
 					bind:paused
 					bind:currentTime={time}
 					bind:duration
+					bind:muted
 					{src}
 					class="size-full object-cover"
-					muted
 					loop
 					playsinline
 					preload="metadata"
@@ -147,7 +186,7 @@
 					{/if}
 					<input
 						type="range"
-						class="pointer-events-auto h-full min-w-0 flex-1 cursor-pointer accent-brand-orange"
+						class="h-full min-w-0 flex-1 cursor-pointer accent-brand-orange"
 						aria-label="Position in the video"
 						aria-valuetext="{clock(time)} of {clock(duration || 0)}"
 						min="0"
@@ -156,6 +195,24 @@
 						bind:value={time}
 					/>
 					<span class="shrink-0 font-sans text-xs tabular-nums">{clock(time)} / {clock(duration || 0)}</span>
+					<button
+						type="button"
+						role="switch"
+						aria-checked={!muted}
+						class={cn(
+							'flex h-full min-w-22 shrink-0 cursor-pointer items-center gap-1.5 border-l border-background/25 pl-3 font-sans text-xs font-semibold outline-none focus-visible:ring-2 focus-visible:ring-brand-orange',
+							muted && 'text-scrolly-spoken'
+						)}
+						onclick={toggleSound}
+					>
+						{#if muted}
+							<MutedIcon class="size-5 shrink-0" aria-hidden="true" />
+						{:else}
+							<SoundIcon class="size-5 shrink-0" aria-hidden="true" />
+						{/if}
+						<!-- A screen reader hears the state from the switch itself. -->
+						<span>Sound <span aria-hidden="true">{muted ? 'off' : 'on'}</span></span>
+					</button>
 				</div>
 			{/if}
 		</div>
@@ -180,8 +237,12 @@
 		font-size: max(0.8125rem, 2.05cqw);
 		line-height: 1.2;
 	}
+	/* Unseen, they let a tap through to the picture. */
 	.controls {
 		opacity: 0;
+		> :is(input, button) {
+			pointer-events: none;
+		}
 	}
 	.said,
 	.controls {
@@ -193,6 +254,9 @@
 	.picture:is([data-open], :has(:focus-visible)) {
 		.controls {
 			opacity: 1;
+			> :is(input, button) {
+				pointer-events: auto;
+			}
 		}
 		.said {
 			margin-bottom: 2.5rem;
@@ -202,6 +266,9 @@
 	@media (hover: hover) {
 		.picture:hover .controls {
 			opacity: 1;
+			> :is(input, button) {
+				pointer-events: auto;
+			}
 		}
 		.picture:hover .said {
 			margin-bottom: 2.5rem;
