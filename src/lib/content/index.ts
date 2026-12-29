@@ -17,9 +17,21 @@ export type Block =
 	| { type: 'figures'; items: Figure[] }
 	| { type: 'image'; image?: string; description?: string; caption?: string; size?: ImageSize }
 	| { type: 'chart'; image?: string; description?: string; title?: string; text?: string }
-	| { type: 'scrolly'; visual?: string; steps: ScrollyStep[] };
+	| ({ type: 'gigafactories' } & GigafactoriesStory);
 
-export type ScrollyStep = { view?: string; text: string };
+/** The gigafactories scroll story: its steps in order, and the names of the open factory's three rooms. */
+export type GigafactoriesStory = { steps?: GigafactoriesStep[]; rooms?: string[] };
+/** The picture pinned behind a card. */
+export type GigafactoriesView = 'dots' | 'skyline' | 'windows' | 'rooms' | 'closed';
+export type GigafactoriesStep =
+	| { type: 'card'; view?: GigafactoriesView; text: string }
+	| { type: 'video'; video?: string; name?: string; caption?: string; subtitle?: string }
+	| ({ type: 'funding'; view?: GigafactoriesView; text: string } & Funding);
+/** Amounts in billions of euros; `secured` is the part of the public money already committed. */
+export type Funding = {
+	public?: { label?: string; note?: string; amount?: number; secured?: number };
+	private?: { label?: string; note?: string; amount?: number };
+};
 export type ImageSize = 'column' | 'wide' | 'small';
 export type Figure = { value: string; label: string; image?: string };
 export type Reference = { title: string; description?: string; link?: string; link_label?: string };
@@ -194,7 +206,7 @@ export function readingTime(essay: Essay): number {
 		...essay.blocks.map((b) => {
 			if (b.type === 'text') return b.body;
 			if (b.type === 'quote') return b.text;
-			if (b.type === 'scrolly') return (b.steps ?? []).map((s) => s.text).join(' ');
+			if (b.type === 'gigafactories') return (b.steps ?? []).map((s) => ('text' in s ? s.text : '')).join(' ');
 			return '';
 		})
 	]

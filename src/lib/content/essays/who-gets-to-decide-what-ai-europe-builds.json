@@ -19,25 +19,69 @@
 	"blocks": [
 		{
 			"type": "text",
-			"body": "This essay is still being written. Replace this text with the essay, block by block."
+			"body": "Bids are now coming in for the European Union’s planned AI gigafactories. Companies had until 30 December to bid for the three largest sites, and have until 4 February for the four smaller ones."
 		},
 		{
-			"type": "scrolly",
-			"visual": "gigafactory-funding",
+			"type": "gigafactories",
 			"steps": [
 				{
-					"view": "announced",
-					"text": "The EU announced a fund of **€20 billion** for AI Gigafactories."
+					"type": "card",
+					"view": "dots",
+					"text": "The plan to build these facilities was announced two years ago. At the AI Action Summit in Paris, Commission President Ursula von der Leyen launched an initiative to mobilise €200 billion in AI investment, with the gigafactories featuring prominently in her speech.\n\n**This essay describes the architecture the EU has put in place for AI since 2018, then traces three shifts and asks who gained a say over what kind of AI Europe gets.**"
 				},
 				{
-					"view": "initial",
-					"text": "The initial deployment was only **€1 billion**."
+					"type": "video",
+					"video": "",
+					"name": "Ursula von der Leyen",
+					"caption": "President, European Union, speaking\nat the AI Action Summit in 2025.",
+					"subtitle": "And now we are also bringing AI Factories to the next level, with **AI Gigafactories.** Very large"
 				},
 				{
-					"view": "expansion",
-					"text": "A further **€4 billion** is envisaged for a later phase."
+					"type": "card",
+					"view": "dots",
+					"text": "These factories are meant to ensure the EU’s access to large-scale computing power and secure AI sovereignty.\n\n**But who will build them? And more importantly, who will pay for them?**"
+				},
+				{
+					"type": "funding",
+					"view": "skyline",
+					"text": "In July 2026, a tender inviting bids to build up to **seven gigafactories** was issued. The Commission expects them to bring in more than €30 billion in investment, including up to €10 billion of public money from the EU and the Member States, with private investors providing the remainder.\n\nSo far, only a fraction of the public money has been secured: €1 billion from the EU, to be matched by those Member States. The rest depends on future EU and national budgets.",
+					"public": {
+						"label": "Public funding",
+						"note": "€1 bn secured of €10 bn",
+						"amount": 10,
+						"secured": 1
+					},
+					"private": {
+						"label": "Private investment",
+						"note": "€20 bn expected",
+						"amount": 20
+					}
+				},
+				{
+					"type": "card",
+					"view": "windows",
+					"text": "The €10 billion is not funding for the _construction_ of the gigafactories. Instead, the EU and 18 Member States promise to be their customers. Once the gigafactories are operational, they will purchase computing time from them.\n\nFor every €100 a gigafactory invests in its computing infrastructure, ■ **the EU** can spend up to €17 buying computing time. ■ **The Member States** must contribute at least the same amount."
+				},
+				{
+					"type": "card",
+					"view": "rooms",
+					"text": "The gigafactories are one example of how EU AI policy has changed since 2018. **Three shifts stand out.**\n\n- The emphasis has moved from regulating AI to building it.\n- Public money is used to de-risk private investment.\n- Investors have more say over policy."
+				},
+				{
+					"type": "card",
+					"view": "closed",
+					"text": "The choice to put AI Gigafactories at the centre of the EU’s AI industrial strategy was made without a public debate, which would have clarified the various stakeholders' positions.\n\n**Decisions such as this one are made outside the public eye. Nevertheless, they determine how public resources are allocated.**"
 				}
+			],
+			"rooms": [
+				"From Rules to Industrial Policy",
+				"Mobilising Private Funding",
+				"Capital Shaping Policy"
 			]
+		},
+		{
+			"type": "text",
+			"body": "This essay is still being written. Replace this text with the essay, block by block."
 		}
 	],
 	"references": []

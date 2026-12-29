@@ -228,33 +228,127 @@ collections:
                 required: false
                 hint: One or two sentences under the title.
 
-          - name: scrolly
-            label: Scroll story
+          - name: gigafactories
+            label: Scroll story — Gigafactories
             fields:
-              - name: visual
-                label: Visual
-                widget: select
-                options:
-                  - { label: Gigafactory funding, value: gigafactory-funding }
               - name: steps
                 label: Steps
                 label_singular: step
                 widget: list
                 min: 1
                 collapsed: auto
-                summary: '{{text}}'
-                fields:
-                  - name: view
-                    label: What the visual shows
-                    widget: select
-                    options:
-                      - { label: €20bn announced, value: announced }
-                      - { label: €1bn initial funding, value: initial }
-                      - { label: €4bn more envisaged, value: expansion }
-                  - name: text
-                    label: Text
-                    widget: richtext
-                    hint: Shown beside the visual. Keep to one short paragraph.
+                comment: The story, one step for each screen of scrolling. The picture changes as each step arrives.
+                types:
+                  - name: card
+                    label: Text card
+                    summary: '{{text}}'
+                    fields:
+                      - name: view
+                        label: Behind the card
+                        widget: select
+                        default: dots
+                        options:
+                          - { label: Dotted background, value: dots }
+                          - { label: Factory skyline, value: skyline }
+                          - { label: One factory with its windows lit, value: windows }
+                          - { label: Open factory showing three rooms, value: rooms }
+                          - { label: Factory with its doors closed, value: closed }
+                        hint: The picture that stays in place while this card scrolls over it.
+                      - name: text
+                        label: Text
+                        widget: richtext
+                        minimal: false
+                        buttons: [bold, italic, link, bulleted-list]
+                        hint: Type ■ to show a colour key. The first is orange, for the EU’s windows, and the second is pale orange, for the Member States’.
+
+                  - name: video
+                    label: Video
+                    summary: '{{name}}'
+                    fields:
+                      - name: video
+                        label: Video
+                        widget: file
+                        accept: video/mp4,video/webm
+                        required: false
+                        hint: An MP4 video under 10 MB. It plays without sound. Leave empty to show a placeholder.
+                      - name: name
+                        label: Who is speaking
+                        widget: string
+                      - name: caption
+                        label: Caption
+                        widget: text
+                        required: false
+                        hint: Shown under the name. Press Enter where a new line should start.
+                      - name: subtitle
+                        label: Subtitle
+                        widget: richtext
+                        required: false
+                        hint: What is being said, in white on black at the foot of the video. **Bold** words show in orange.
+
+                  - name: funding
+                    label: Text card with funding bar
+                    summary: '{{text}}'
+                    fields:
+                      - name: view
+                        label: Behind the card
+                        widget: select
+                        default: dots
+                        options:
+                          - { label: Dotted background, value: dots }
+                          - { label: Factory skyline, value: skyline }
+                          - { label: One factory with its windows lit, value: windows }
+                          - { label: Open factory showing three rooms, value: rooms }
+                          - { label: Factory with its doors closed, value: closed }
+                        hint: The picture that stays in place while this card scrolls over it.
+                      - name: text
+                        label: Text
+                        widget: richtext
+                        minimal: false
+                        buttons: [bold, italic, link, bulleted-list]
+                      - name: public
+                        label: Public funding
+                        widget: object
+                        fields:
+                          - name: label
+                            label: Label
+                            widget: string
+                          - name: note
+                            label: Line under the label
+                            widget: string
+                          - name: amount
+                            label: Amount, in billions of euros
+                            widget: number
+                            value_type: float
+                            min: 0
+                          - name: secured
+                            label: Of which secured, in billions of euros
+                            widget: number
+                            value_type: float
+                            min: 0
+                            hint: Filled in solid at the start of the bar.
+                      - name: private
+                        label: Private investment
+                        widget: object
+                        fields:
+                          - name: label
+                            label: Label
+                            widget: string
+                          - name: note
+                            label: Line under the label
+                            widget: string
+                          - name: amount
+                            label: Amount, in billions of euros
+                            widget: number
+                            value_type: float
+                            min: 0
+
+              - name: rooms
+                label: Room names
+                label_singular: room
+                widget: list
+                min: 3
+                max: 3
+                hint: The three shifts, from the top floor down, in the open factory.
 
       - name: references
         label: References

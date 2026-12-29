@@ -30,6 +30,8 @@
 	--brand-orange: #ff582e;
 	/* A solid pale orange behind what is picked: the view switch's current view. */
 	--brand-peach: #ffbcab;
+	/* The scroll story's second colour, beside orange: as its drawings have it. */
+	--brand-blush: #ffc5b5;
 	--brand-blue: #4facf0;
 	--brand-grey: #ececec;
 	--brand-muted: #b9b9b9;
@@ -124,6 +126,8 @@
 	/* The cover image and the essay tiles keep the design's proportions. */
 	--aspect-cover: 12 / 5;
 	--aspect-tile: 4 / 3;
+	/* The scroll story's video. */
+	--aspect-speech: 967 / 604;
 	/* The homepage's framed pictures: an explore view's preview, and an essay's cover. */
 	--aspect-view: 549 / 376;
 	--aspect-essay: 460 / 372;
@@ -144,6 +148,7 @@
 	}
 	--color-brand-orange: var(--brand-orange);
 	--color-brand-peach: var(--brand-peach);
+	--color-brand-blush: var(--brand-blush);
 	--color-brand-blue: var(--brand-blue);
 	--color-brand-grey: var(--brand-grey);
 	--color-brand-muted: var(--brand-muted);

@@ -6,13 +6,14 @@
 	 * Rich text from the CMS, set in the article's type. `essay` is the large
 	 * running text with bold subheadings; `page` the plainer text of the
 	 * About page, whose headings open a section; `intro` the
-	 * grey opening of an essay, where bold shows in black instead.
+	 * grey opening of an essay, where bold shows in black instead; `card`
+	 * the smaller text on a scroll story's cards.
 	 */
 	let {
 		markdown,
 		variant = 'essay',
 		class: className
-	}: { markdown?: string; variant?: 'essay' | 'page' | 'intro'; class?: string } = $props();
+	}: { markdown?: string; variant?: 'essay' | 'page' | 'intro' | 'card'; class?: string } = $props();
 </script>
 
 <div
@@ -20,6 +21,7 @@
 		'prose',
 		variant === 'essay' && 'font-sans text-xl leading-snug',
 		variant === 'page' && 'font-sans text-base leading-normal',
+		variant === 'card' && 'font-sans text-base leading-tight',
 		variant === 'intro' && 'font-display text-intro font-bold text-brand-muted',
 		className
 	)}
@@ -62,6 +64,15 @@
 	/* The intro is bold throughout, so bold there means black. */
 	.prose[data-variant='intro'] :global(strong) {
 		color: var(--foreground);
+	}
+
+	/* A card's: the design's 12 pixels between paragraphs, and lists set tight. */
+	.prose[data-variant='card'] :global(* + p),
+	.prose[data-variant='card'] :global(* + ul) {
+		margin-top: 0.75em;
+	}
+	.prose[data-variant='card'] :global(li + li) {
+		margin-top: 0;
 	}
 
 	/* A page's sections: a display heading with room above, then roomier paragraphs. */
