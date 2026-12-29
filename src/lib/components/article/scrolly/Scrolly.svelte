@@ -42,6 +42,8 @@
 	<div class="sticky top-0 h-dvh overflow-hidden bg-background">
 		{@render scene(current)}
 	</div>
+	<!-- The scene comes out of the white of the page above it. This scrolls away with that page. -->
+	<div class="pointer-events-none absolute inset-x-0 top-0 h-[60dvh] bg-linear-to-b from-background to-transparent"></div>
 	<!-- Pulled up over the scene. Only the cards take the pointer, so the scene stays usable between them. -->
 	<div class="pointer-events-none relative -mt-[100dvh]">
 		{#each steps as step, i (i)}

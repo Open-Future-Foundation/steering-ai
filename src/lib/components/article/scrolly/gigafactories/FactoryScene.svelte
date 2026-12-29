@@ -5,7 +5,7 @@
 
 	/**
 	 * The factories, in the layers the Figma drawings are made of. Changing
-	 * `view` moves them: up into the skyline, closer to the middle one as its
+	 * `view` moves them: up into the skyline, the front row faster than the back, closer to the middle one as its
 	 * windows light, its front sliding away to show three rooms, its doors
 	 * closing. The words in the rooms are text, so editors can change them.
 	 */
@@ -45,19 +45,19 @@
 		class="absolute bottom-0 left-1/2 origin-bottom transition-transform duration-500 ease-out motion-reduce:transition-none"
 		style:width="{DESIGN.width}px"
 		style:height="{DESIGN.height}px"
-		style:transform="translateX(-50%) scale({scale}) translateY({standing ? 0 : 450}px)"
+		style:transform="translateX(-50%) scale({scale})"
 	>
-		{#snippet neighbour(name: keyof typeof NEIGHBOURS)}
-			<img src={src(`${name}.svg`)} alt="" class={cn('layer', MOVE)} style:transform="{place(NEIGHBOURS[name][at])} translate(-{BLEED}px, -{BLEED}px)" />
+		{#snippet neighbour(name: keyof typeof NEIGHBOURS, row: 'front' | 'back')}
+			<img src={src(`${name}.svg`)} alt="" class={cn('layer factory', row, !standing && 'waiting')} style:transform="{place(NEIGHBOURS[name][at])} translate(-{BLEED}px, -{BLEED}px)" />
 		{/snippet}
 
-		{@render neighbour('factory-4')}
-		{@render neighbour('factory-5')}
-		{@render neighbour('factory-6')}
-		{@render neighbour('factory-7')}
-		{@render neighbour('factory-1')}
+		{@render neighbour('factory-4', 'back')}
+		{@render neighbour('factory-5', 'back')}
+		{@render neighbour('factory-6', 'back')}
+		{@render neighbour('factory-7', 'back')}
+		{@render neighbour('factory-1', 'front')}
 
-		<div class={cn('layer', MOVE)} style:transform={place(CENTRE[at])}>
+		<div class={cn('layer factory', !standing && 'waiting')} style:transform={place(CENTRE[at])}>
 			<img src={src('shell.svg')} alt="" class="layer" />
 
 			<div class="layer interior" aria-hidden={view !== 'rooms'}>
@@ -95,7 +95,7 @@
 			</div>
 		</div>
 
-		{@render neighbour('factory-3')}
+		{@render neighbour('factory-3', 'front')}
 	</div>
 </div>
 
@@ -114,6 +114,22 @@
 		top: 0;
 		left: 0;
 		transform-origin: 0 0;
+	}
+	/* `transform` is a factory's place in the view, `translate` its rise from below the screen. */
+	.factory {
+		transition:
+			transform 0.5s var(--ease-out),
+			translate 0.8s var(--ease-out);
+	}
+	/*
+		Both rows set off together. The back one is further away, so it rises slower.
+		They leave at one pace: the front hides where the back row's drawings end.
+	*/
+	.back:not(.waiting) {
+		transition-duration: 0.5s, 1.6s;
+	}
+	.waiting {
+		translate: 0 450px;
 	}
 	/* Behind the windows, so the rooms never show between them. */
 	.wall {
@@ -144,6 +160,7 @@
 		line-height: 58px;
 	}
 	@media (prefers-reduced-motion: reduce) {
+		.factory,
 		.door {
 			transition: none;
 		}
