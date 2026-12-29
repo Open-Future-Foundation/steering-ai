@@ -351,6 +351,89 @@ collections:
                 max: 3
                 hint: The three shifts, from the top floor down, in the open factory.
 
+          - name: timeline
+            label: Scroll story — Timeline
+            fields:
+              - name: steps
+                label: Steps
+                label_singular: step
+                widget: list
+                min: 1
+                collapsed: auto
+                summary: '{{view}}: {{text}}'
+                comment: The story, step by step. A thick line runs along the timelines as the reader scrolls, and each event appears when the line gets to it.
+                fields:
+                  - name: view
+                    label: Behind the step
+                    widget: select
+                    default: dots
+                    options:
+                      - { label: Dotted background, value: dots }
+                      - { label: First timeline up to its first event, value: start }
+                      - { label: First timeline to its end, value: first }
+                      - { label: Second timeline with the first one small, value: second }
+                      - { label: Both timelines small, value: both }
+                  - name: text
+                    label: Text
+                    widget: richtext
+                    required: false
+                    minimal: false
+                    buttons: [bold, italic, link, bulleted-list]
+                    hint: Shown on a card. Leave empty for a step without one, where only the timelines change.
+              - name: timelines
+                label: Timelines
+                label_singular: timeline
+                widget: list
+                min: 2
+                max: 2
+                collapsed: auto
+                summary: '{{label}}'
+                comment: Both share the same months, from the first event to two months after the last.
+                fields:
+                  - name: label
+                    label: Name
+                    widget: string
+                    hint: Shown where the line starts.
+                  - name: events
+                    label: Events
+                    label_singular: event
+                    widget: list
+                    min: 1
+                    collapsed: auto
+                    summary: '{{date}}: {{text}}'
+                    fields:
+                      - name: date
+                        label: Date
+                        widget: datetime
+                        type: date
+                        format: YYYY-MM-DD
+                        hint: Only the month and year are shown. Any day will do.
+                      - name: by
+                        label: Type of action
+                        widget: select
+                        default: industry
+                        options:
+                          - { label: Industry pressure (grey, above the line), value: industry }
+                          - { label: EU action (orange, below the line), value: eu }
+                      - name: text
+                        label: What happened
+                        widget: text
+                        hint: One short sentence.
+              - name: legend
+                label: Legend
+                widget: object
+                collapsed: true
+                fields:
+                  - name: title
+                    label: Title
+                    widget: string
+                  - name: industry
+                    label: Grey circles
+                    widget: string
+                  - name: eu
+                    label: Orange circles
+                    widget: string
+
       - name: references
         label: References
         label_singular: reference

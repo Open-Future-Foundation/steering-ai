@@ -17,7 +17,8 @@ export type Block =
 	| { type: 'figures'; items: Figure[] }
 	| { type: 'image'; image?: string; description?: string; caption?: string; size?: ImageSize }
 	| { type: 'chart'; image?: string; description?: string; title?: string; text?: string }
-	| ({ type: 'gigafactories' } & GigafactoriesStory);
+	| ({ type: 'gigafactories' } & GigafactoriesStory)
+	| ({ type: 'timeline' } & TimelineStory);
 
 /** The gigafactories scroll story: its steps in order, and the names of the open factory's three rooms. */
 export type GigafactoriesStory = { steps?: GigafactoriesStep[]; rooms?: string[] };
@@ -32,6 +33,21 @@ export type Funding = {
 	public?: { label?: string; note?: string; amount?: number; secured?: number };
 	private?: { label?: string; note?: string; amount?: number };
 };
+
+/** The timeline scroll story: its steps in order, the two timelines, and what their colours mean. */
+export type TimelineStory = {
+	steps?: TimelineStep[];
+	timelines?: Timeline[];
+	legend?: { title?: string; industry?: string; eu?: string };
+};
+/** The background alone; the first timeline up to its first event, then to its end; the second with the first small above it; both small. */
+export type TimelineView = 'dots' | 'start' | 'first' | 'second' | 'both';
+/** A step without text shows no card, only the timelines. */
+export type TimelineStep = { view?: TimelineView; text?: string };
+export type Timeline = { label?: string; events?: TimelineEvent[] };
+/** Only the month of the date is shown. */
+export type TimelineEvent = { date: string; by: 'industry' | 'eu'; text?: string };
+
 export type ImageSize = 'column' | 'wide' | 'small';
 export type Figure = { value: string; label: string; image?: string };
 export type Reference = { title: string; description?: string; link?: string; link_label?: string };
@@ -207,6 +223,8 @@ export function readingTime(essay: Essay): number {
 			if (b.type === 'text') return b.body;
 			if (b.type === 'quote') return b.text;
 			if (b.type === 'gigafactories') return (b.steps ?? []).map((s) => ('text' in s ? s.text : '')).join(' ');
+			if (b.type === 'timeline')
+				return [...(b.steps ?? []), ...(b.timelines ?? []).flatMap((t) => t.events ?? [])].map((s) => s?.text ?? '').join(' ');
 			return '';
 		})
 	]

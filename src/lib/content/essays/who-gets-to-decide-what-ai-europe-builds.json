@@ -81,6 +81,82 @@
 		},
 		{
 			"type": "text",
+			"body": "Placeholder: this paragraph separates the two scroll stories. Replace it with the text that leads from the gigafactories to the timeline."
+		},
+		{
+			"type": "timeline",
+			"steps": [
+				{
+					"view": "dots",
+					"text": "Industry has been asking the EU for fewer rules on AI, or for more time to comply with them. One example is the AI Liability Directive."
+				},
+				{
+					"view": "start",
+					"text": ""
+				},
+				{
+					"view": "first",
+					"text": ""
+				},
+				{
+					"view": "second",
+					"text": "This is not the only case where industry pressure was followed by EU action. A similar pattern was seen with the AI Act’s obligations."
+				},
+				{
+					"view": "both",
+					"text": "No single pledge explains these steps, but they all point towards fewer or later rules. [In the name of catching up in the global AI race, public resources — laws and capital — are being redirected to meet the demands of international investors.](https://www.techpolicy.press/private-investors-are-steering-europes-ai-race/)"
+				}
+			],
+			"timelines": [
+				{
+					"label": "AI Liability Directive",
+					"events": [
+						{
+							"date": "2025-01-01",
+							"by": "industry",
+							"text": "Industry associations urge EU policymakers to withdraw the AI Liability Directive"
+						},
+						{
+							"date": "2025-02-01",
+							"by": "eu",
+							"text": "The European Commission lists the Directive for withdrawal"
+						},
+						{
+							"date": "2025-10-01",
+							"by": "eu",
+							"text": "The Commission formally withdraws the Directive"
+						}
+					]
+				},
+				{
+					"label": "AI Act Obligations",
+					"events": [
+						{
+							"date": "2025-07-01",
+							"by": "industry",
+							"text": "EU AI Champions companies send a ‘stop the clock’ letter to the European Commission"
+						},
+						{
+							"date": "2025-11-01",
+							"by": "eu",
+							"text": "The Commission unveils the Digital Omnibus for the simplification of AI rules"
+						},
+						{
+							"date": "2026-07-01",
+							"by": "eu",
+							"text": "The Digital Omnibus on AI enters into force and postpones the AI Act’s obligations for high-risk systems"
+						}
+					]
+				}
+			],
+			"legend": {
+				"title": "Type of Action",
+				"industry": "Industry Pressure",
+				"eu": "EU Action"
+			}
+		},
+		{
+			"type": "text",
 			"body": "This essay is still being written. Replace this text with the essay, block by block."
 		}
 	],

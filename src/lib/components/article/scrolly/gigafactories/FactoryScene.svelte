@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { GigafactoriesView } from '$lib/content';
 	import { cn } from '$lib/utils.js';
+	import Dots from '../Dots.svelte';
 	import { BLEED, CENTRE, DESIGN, LIT, NEIGHBOURS, PHONE_WIDTH, type Place } from './layout';
 
 	/**
@@ -41,7 +42,7 @@
 </script>
 
 <div class="absolute inset-0" bind:clientWidth={width}>
-	<div class={cn('dots absolute inset-0', MOVE, standing && 'opacity-10')}></div>
+	<Dots faint={standing} />
 
 	<div
 		class="absolute bottom-0 left-1/2 origin-bottom transition-transform duration-500 ease-out motion-reduce:transition-none"
@@ -109,10 +110,6 @@
 </div>
 
 <style>
-	/* The design's dots: 4 pixels across, 17 apart. */
-	.dots {
-		background: radial-gradient(circle, var(--color-foreground) 2px, transparent 2.5px) center / 17px 17px;
-	}
 	.layer,
 	.door,
 	.room {

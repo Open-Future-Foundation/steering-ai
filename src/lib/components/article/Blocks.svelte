@@ -7,8 +7,9 @@
 	import Figure from './Figure.svelte';
 	import ChartBlock from './ChartBlock.svelte';
 	import GigafactoriesScrolly from './scrolly/gigafactories/GigafactoriesScrolly.svelte';
+	import TimelineScrolly from './scrolly/timeline/TimelineScrolly.svelte';
 
-	/** An essay's body, block by block, each in the reading column except an image set to span the page and a scroll story. */
+	/** An essay's body, block by block, each in the reading column except an image set to span the page and the scroll stories. */
 	let { blocks }: { blocks: Block[] } = $props();
 </script>
 
@@ -19,6 +20,8 @@
 		</div>
 	{:else if block.type === 'gigafactories'}
 		<GigafactoriesScrolly steps={block.steps} rooms={block.rooms} field="blocks.{i}" />
+	{:else if block.type === 'timeline'}
+		<TimelineScrolly steps={block.steps} timelines={block.timelines} legend={block.legend} field="blocks.{i}" />
 	{:else}
 		<Column field="blocks.{i}">
 			{#if block.type === 'text'}
