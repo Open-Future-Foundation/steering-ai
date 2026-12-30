@@ -148,10 +148,11 @@ export const essay = (slug: string) => essays().find((e) => e.slug === slug);
 /**
  * Whether the essays are open to readers. Until the first one is ready they
  * are hidden: no Essays link in the menu, no essay pages built, and /essays
- * leads home. The dev server always shows them, so they can be worked on.
+ * leads home. The dev server always shows them, so they can be worked on, and
+ * so does the Netlify preview, which is built with VITE_SHOW_ESSAYS=true.
  * Set it to true to bring them all back on the live site.
  */
-export const ESSAYS_LIVE = dev;
+export const ESSAYS_LIVE = dev || import.meta.env.VITE_SHOW_ESSAYS === 'true';
 
 /** The essays readers can see listed, newest first: on the homepage and at /essays. */
 export const publishedEssays = () => essays().filter((e) => e.published);

@@ -60,6 +60,10 @@ if (!read('netlify deploy --help').includes('--no-build')) {
 	stop('Preview not updated: update the Netlify CLI with "npm install -g netlify-cli@latest".');
 }
 
+// Essays are hidden on the live site until they are ready (ESSAYS_LIVE in
+// src/lib/content/index.ts). The preview shows them.
+process.env.VITE_SHOW_ESSAYS = 'true';
+
 run('pnpm build');
 run(`git push origin ${BRANCH}`);
 run(`netlify deploy --no-build --dir=build --alias=${ALIAS}`);

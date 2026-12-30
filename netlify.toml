@@ -4,7 +4,7 @@
 # These settings apply only if the repository is connected to Netlify.
 # `pnpm push:preview` builds on your own computer instead.
 [build]
-  command = "SITE_URL=$DEPLOY_PRIME_URL pnpm build"
+  command = "SITE_URL=$DEPLOY_PRIME_URL VITE_SHOW_ESSAYS=true pnpm build"
   publish = "build"
   # Skip main, which Netlify calls production: the live site already shows it.
   ignore = '[ "$CONTEXT" = "production" ]'
