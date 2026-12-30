@@ -1,0 +1,39 @@
+# The preview of the dev branch. The live site is not on Netlify: it is
+# deployed from main by .github/workflows/deploy.yml.
+
+# These settings apply only if the repository is connected to Netlify.
+# `pnpm push:preview` builds on your own computer instead.
+[build]
+  command = "SITE_URL=$DEPLOY_PRIME_URL pnpm build"
+  publish = "build"
+  # Skip main, which Netlify calls production: the live site already shows it.
+  ignore = '[ "$CONTEXT" = "production" ]'
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Keep the preview out of search results.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+# The CMS and the studio save to main, which publishes the live site, so
+# neither opens from the preview.
+[[redirects]]
+  from = "/admin/*"
+  to = "/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/studio/*"
+  to = "/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/studio.html"
+  to = "/"
+  status = 302
+  force = true
